@@ -112,6 +112,7 @@ cmake -DBUILD_TESTING=ON ..
 |----------|-------------|
 | **Snap Store** | <a href="https://snapcraft.io/colorsmith"><img src="screenshots/badges/snap-store.png" alt="Get it from the Snap Store" height="56"></a><br>`sudo snap install colorsmith` |
 | **Flathub** | <a href="https://flathub.org/apps/com.ktechpit.colorsmith"><img src="screenshots/badges/flathub.png" alt="Get it on Flathub" height="56"></a><br>`flatpak install flathub com.ktechpit.colorsmith` |
+| **AUR** | <a href="https://aur.archlinux.org/packages/colorsmith"><img src="screenshots/badges/aur.png" alt="Get it from the AUR" height="56"></a><br>`yay -S colorsmith` |
 
 ### Windows Installation
 
