@@ -110,8 +110,8 @@ cmake -DBUILD_TESTING=ON ..
 
 | Platform | Installation |
 |----------|-------------|
-| **Snap Store** | [![Get it from the Snap Store](https://snapcraft.io/static/images/badges/en/snap-store-black.svg)](https://snapcraft.io/colorsmith)<br>`sudo snap install colorsmith` |
-| **Flathub** | [![Download on Flathub](https://flathub.org/api/badge?locale=en)](https://flathub.org/en/apps/com.ktechpit.colorsmith)<br>`flatpak install flathub com.ktechpit.colorsmith` |
+| **Snap Store** | <a href="https://snapcraft.io/colorsmith"><img src="screenshots/badges/snap-store.png" alt="Get it from the Snap Store" height="56"></a><br>`sudo snap install colorsmith` |
+| **Flathub** | <a href="https://flathub.org/apps/com.ktechpit.colorsmith"><img src="screenshots/badges/flathub.png" alt="Get it on Flathub" height="56"></a><br>`flatpak install flathub com.ktechpit.colorsmith` |
 
 ### Windows Installation
 
