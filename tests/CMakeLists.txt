@@ -8,7 +8,12 @@ function(colorsmith_add_test name)
         COLORSMITH_SOURCE_DIR="${CMAKE_SOURCE_DIR}"
         COLORSMITH_PROJECT_VERSION="${PROJECT_VERSION}")
     target_link_libraries(${name} PRIVATE ${ARGN} Qt6::Test)
-    add_test(NAME ${name} COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/run.sh $<TARGET_FILE:${name}>)
+    if(WIN32)
+        add_test(NAME ${name} COMMAND ${name})
+        set_tests_properties(${name} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+    else()
+        add_test(NAME ${name} COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/run.sh $<TARGET_FILE:${name}>)
+    endif()
     set_tests_properties(${name} PROPERTIES TIMEOUT 60)
 endfunction()
 
@@ -20,7 +25,7 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/tst_window.cpp)
     colorsmith_add_test(tst_window colorsmith_ui ktechpit::style_testing ktechpit_apps)
 endif()
 
-if(DBUS_RUN_SESSION)
+if(DBUS_RUN_SESSION AND NOT WIN32)
     qt_add_executable(tst_screen_picker tst_screen_picker.cpp)
     target_link_libraries(tst_screen_picker PRIVATE colorsmith_ui Qt6::DBus Qt6::Test)
     add_test(NAME tst_screen_picker

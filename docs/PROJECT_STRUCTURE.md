@@ -10,7 +10,7 @@ resources/      the icon and the standard HTML colors
 tests/          one program for each part; run.sh keeps them away from the desktop
 scripts/        dev-build.sh, dev-run.sh and the store screenshots
 dist/linux/     desktop file, AppStream metainfo and icons
-packaging/      Flatpak manifest, Windows listing, the install part of the release notes
+packaging/      Flatpak manifest, Microsoft Store package, the install part of the release notes
 snap/           the snap
 ```
 

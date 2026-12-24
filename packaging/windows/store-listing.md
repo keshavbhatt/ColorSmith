@@ -106,7 +106,7 @@ css gradient
 Made by `studio/scripts/store_pictures.py` from `packaging/store-pictures.json`; edit the
 words there, not here. Files in `dist/screenshots/msstore/`, uploaded in this order with these captions:
 
-1. `01-color-picker.png`: The color picker for Linux: sliders, a color plane, the hex color code and a palette with names and codes in one window.
+1. `01-color-picker.png`: The color picker: sliders, a color plane, the hex color code and a palette with names and codes in one window.
 2. `02-contrast-checker.png`: The contrast checker: the WCAG contrast ratio of a text and a background color, with AA and AAA results.
 3. `03-gradient-maker.png`: The CSS gradient generator: color stops, angle and a live preview, to copy as CSS or SVG or save as an image.
 4. `04-palettes.png`: A color palette for a website as a grid, with the current color as an HSL code.
@@ -117,6 +117,7 @@ Partner Center takes one file per upload: add them one at a time, in order.
 
 ## Notes for a submission
 
-- ColorSmith is not in the Microsoft Store yet; the Windows build is the installer and zip of the GitHub release.
+- The package is `ColorSmith-<version>-x64.msix` from the Windows workflow run of the tagged commit.
+- The name is not reserved yet. After reserving it, copy Package/Identity/Name and the display name from the Product identity page into `AppxManifest.xml.in`.
 - Picking a color from the screen does not work on Windows, so the text leaves it out.
 - `runFullTrust` needs its one-line reason in the submission: "A classic desktop (Win32) app."

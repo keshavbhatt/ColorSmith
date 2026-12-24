@@ -14,7 +14,7 @@ contrast of text. It is built with Qt 6.
 <!-- screenshots:lead:begin -->
 ![Pick any color, in any format](dist/screenshots/store/01-color-picker.png)
 
-<p align="center">The color picker for Linux: sliders, a color plane, the hex color code and a palette with names and codes in one window.</p>
+<p align="center">The color picker: sliders, a color plane, the hex color code and a palette with names and codes in one window.</p>
 <!-- screenshots:lead:end -->
 
 ## Install
