@@ -27,6 +27,7 @@ cannot work.
   a color field.
 - **Undo** after a color, all colors or a palette is removed, and after a random gradient.
 - **Settings** for the theme and for the size of text and controls.
+- **An AppImage**: one file that runs on most Linux distributions from 2022 on, with nothing to install.
 - **What's new**, **Report a problem** and **More apps from Ktechpit** in the new main menu (F10).
 
 ### Changed
