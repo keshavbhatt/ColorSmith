@@ -1,4 +1,4 @@
-#include "ScreenPicker.h"
+#include "platform/screen_picker.h"
 
 #include <QDBusConnection>
 #include <QDBusContext>
@@ -96,8 +96,8 @@ private slots:
   }
 
   void pickingTwice() {
-    ScreenPicker picker;
-    QSignalSpy picked(&picker, &ScreenPicker::colorPicked);
+    colorsmith::ScreenPicker picker;
+    QSignalSpy picked(&picker, &colorsmith::ScreenPicker::colorPicked);
     picker.pickColor();
     QTRY_COMPARE(picked.count(), 1);
     picker.pickColor();
@@ -109,9 +109,9 @@ private slots:
   void cancellingSaysNothing() {
     m_portal.response = 1;
     m_portal.results.clear();
-    ScreenPicker picker;
-    QSignalSpy picked(&picker, &ScreenPicker::colorPicked);
-    QSignalSpy failed(&picker, &ScreenPicker::errorOccurred);
+    colorsmith::ScreenPicker picker;
+    QSignalSpy picked(&picker, &colorsmith::ScreenPicker::colorPicked);
+    QSignalSpy failed(&picker, &colorsmith::ScreenPicker::errorOccurred);
     picker.pickColor();
     QTest::qWait(300);
     QCOMPARE(picked.count(), 0);
@@ -136,9 +136,9 @@ private slots:
 
 private:
   static void expectRed() {
-    ScreenPicker picker;
-    QSignalSpy picked(&picker, &ScreenPicker::colorPicked);
-    QSignalSpy failed(&picker, &ScreenPicker::errorOccurred);
+    colorsmith::ScreenPicker picker;
+    QSignalSpy picked(&picker, &colorsmith::ScreenPicker::colorPicked);
+    QSignalSpy failed(&picker, &colorsmith::ScreenPicker::errorOccurred);
     picker.pickColor();
     QTRY_COMPARE(picked.count(), 1);
     QCOMPARE(picked.at(0).at(0).value<QColor>().name(), QString("#ff0000"));
@@ -146,9 +146,9 @@ private:
   }
 
   static void expectFailure() {
-    ScreenPicker picker;
-    QSignalSpy picked(&picker, &ScreenPicker::colorPicked);
-    QSignalSpy failed(&picker, &ScreenPicker::errorOccurred);
+    colorsmith::ScreenPicker picker;
+    QSignalSpy picked(&picker, &colorsmith::ScreenPicker::colorPicked);
+    QSignalSpy failed(&picker, &colorsmith::ScreenPicker::errorOccurred);
     picker.pickColor();
     QTRY_COMPARE(failed.count(), 1);
     QVERIFY(!failed.at(0).at(0).toString().isEmpty());

@@ -62,7 +62,8 @@ colourofqt
 *.zip
 
 # Core dumps
-core
+/core
+/core.[0-9]*
 core.*
 
 # Backup files

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.21)
 
 project(colorsmith
     VERSION 1.1.1
@@ -6,109 +6,89 @@ project(colorsmith
     LANGUAGES CXX
 )
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTORCC ON)
-set(CMAKE_AUTOUIC ON)
 
-# Options
 option(BUILD_TESTING "Build tests" OFF)
-
-# Find Qt packages
-find_package(Qt6 REQUIRED COMPONENTS
-    Core
-    Gui
-    Widgets
-    DBus
-)
-
-# Include directories
-include_directories(
-    ${CMAKE_SOURCE_DIR}/include
-    ${CMAKE_BINARY_DIR}
-)
-
-# UI files directory
-set(CMAKE_AUTOUIC_SEARCH_PATHS ${CMAKE_SOURCE_DIR}/ui)
-
-# Sources
-set(SOURCES
-    src/main.cpp
-    src/MainWindow.cpp
-    src/ColorLogic.cpp
-    src/ScreenPicker.cpp
-    src/AboutDialog.cpp
-    src/Settings.cpp
-    src/PaletteWidget.cpp
-    src/ColorPreviewWidget.cpp
-    src/qthsvrectpicker.cpp
-    src/Palette.cpp
-    src/PaletteManager.cpp
-    src/ColorExtractor.cpp
-    src/GradientMaker.cpp
-    src/BrightnessSliderWidget.cpp
-    src/ShortcutsDialog.cpp
-    src/ContrastChecker.cpp
-    src/HSLGradientSlider.cpp
-)
-
-# Headers
-set(HEADERS
-        include/MainWindow.h
-        include/ColorLogic.h
-        include/ScreenPicker.h
-        include/AboutDialog.h
-        include/Settings.h
-        include/PaletteWidget.h
-        include/ColorPreviewWidget.h
-        include/qthsvrectpicker.h
-        include/Palette.h
-        include/PaletteManager.h
-        include/ColorExtractor.h
-        include/GradientMaker.h
-        include/BrightnessSliderWidget.h
-        include/ShortcutsDialog.h
-        include/ContrastChecker.h
-        include/HSLGradientSlider.h
-)
-
-# UI files
-set(UI_FILES
-    ui/MainWindow.ui
-    ui/AboutDialog.ui
-)
-
-# Resource files
-set(RESOURCE_FILES
-    resources/resources.qrc
-)
-
-# Application executable
-add_executable(${PROJECT_NAME}
-    ${SOURCES}
-    ${HEADERS}
-    ${UI_FILES}
-    ${RESOURCE_FILES}
-)
-
-# Link libraries
-target_link_libraries(${PROJECT_NAME} PRIVATE
-    Qt6::Core
-    Qt6::Gui
-    Qt6::Widgets
-    Qt6::DBus
-)
-
-# Set target properties
-set_target_properties(${PROJECT_NAME} PROPERTIES
-    OUTPUT_NAME "colorsmith"
-    VERSION ${PROJECT_VERSION}
-)
-
 option(COLORSMITH_DEBUG_HOOKS "Open and grab windows from the environment (development)" OFF)
+option(COLORSMITH_WERROR "Treat warnings as errors" OFF)
+
+set(COLORSMITH_QT_MIN_VERSION 6.11)
+find_package(Qt6 ${COLORSMITH_QT_MIN_VERSION} REQUIRED COMPONENTS Core Gui Widgets DBus Network Svg)
+
+if(MSVC)
+    add_compile_options(/utf-8)
+endif()
+
+# The shared look and the "More apps" list, both kept as git subtrees: change them in their own
+# repositories, never here.
+add_subdirectory(libs/ktechpit-style)
+add_subdirectory(libs/KtechpitApps)
+
+function(colorsmith_target name)
+    target_compile_definitions(${name} PRIVATE
+        QT_NO_CAST_FROM_ASCII
+        QT_NO_CAST_TO_ASCII
+        QT_NO_CAST_FROM_BYTEARRAY
+        QT_NO_KEYWORDS
+        QT_NO_FOREACH
+    )
+    if(MSVC)
+        target_compile_options(${name} PRIVATE /W4 /permissive- $<$<BOOL:${COLORSMITH_WERROR}>:/WX>)
+    else()
+        target_compile_options(${name} PRIVATE
+            -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wnon-virtual-dtor
+            -Wold-style-cast -Woverloaded-virtual $<$<BOOL:${COLORSMITH_WERROR}>:-Werror>)
+    endif()
+endfunction()
+
+# What the app knows about colors, palettes and gradients, without a window.
+qt_add_library(colorsmith_core STATIC
+    src/core/color_codes.cpp src/core/color_codes.h
+    src/core/color_names.cpp src/core/color_names.h
+    src/core/gradient.cpp src/core/gradient.h
+    src/core/image_colors.cpp src/core/image_colors.h
+    src/core/palette.cpp src/core/palette.h
+    src/core/palette_store.cpp src/core/palette_store.h
+    src/core/settings.cpp src/core/settings.h
+)
+target_include_directories(colorsmith_core PUBLIC src)
+target_link_libraries(colorsmith_core PUBLIC Qt6::Core Qt6::Gui)
+colorsmith_target(colorsmith_core)
+qt_add_resources(colorsmith_core colorsmith_core_data
+    PREFIX /
+    BASE resources
+    FILES resources/standard-html-colors.json
+)
+
+# The window, and what it asks of the desktop.
+file(GLOB COLORSMITH_UI_SOURCES CONFIGURE_DEPENDS src/ui/*.cpp src/ui/*.h src/platform/*.cpp src/platform/*.h)
+qt_add_library(colorsmith_ui STATIC ${COLORSMITH_UI_SOURCES})
+target_compile_definitions(colorsmith_ui PRIVATE COLORSMITH_VERSION="${PROJECT_VERSION}")
+target_link_libraries(colorsmith_ui
+    PUBLIC colorsmith_core ktechpit::style Qt6::Widgets
+    PRIVATE ktechpit_apps Qt6::DBus
+)
+colorsmith_target(colorsmith_ui)
+qt_add_resources(colorsmith_ui colorsmith_ui_data
+    PREFIX /
+    BASE resources
+    FILES resources/icons/colorsmith.svg
+)
+qt_add_resources(colorsmith_ui colorsmith_changelog
+    PREFIX /
+    FILES CHANGELOG.md
+)
+
+qt_add_executable(${PROJECT_NAME} WIN32 src/main.cpp)
+target_compile_definitions(${PROJECT_NAME} PRIVATE COLORSMITH_VERSION="${PROJECT_VERSION}")
+target_link_libraries(${PROJECT_NAME} PRIVATE colorsmith_ui ktechpit_apps)
+colorsmith_target(${PROJECT_NAME})
+
 if(COLORSMITH_DEBUG_HOOKS)
-    target_sources(${PROJECT_NAME} PRIVATE src/DebugHooks.cpp include/DebugHooks.h)
+    target_sources(${PROJECT_NAME} PRIVATE src/debug_hooks.cpp src/debug_hooks.h)
     target_compile_definitions(${PROJECT_NAME} PRIVATE COLORSMITH_DEBUG_HOOKS)
 endif()
 

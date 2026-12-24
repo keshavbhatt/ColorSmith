@@ -1,5 +1,3 @@
-#include "version.h"
-
 #include <QFile>
 #include <QRegularExpression>
 #include <QtTest>
@@ -18,7 +16,6 @@ class TestChangelog : public QObject {
 private slots:
   void everyFileHasTheProjectVersion() {
     const QString version = QStringLiteral(COLORSMITH_PROJECT_VERSION);
-    QCOMPARE(QStringLiteral(COLORSMITH_VERSION_STRING), version);
     QVERIFY(read("snap/snapcraft.yaml").contains("\nversion: '" + version + "'\n"));
     const QRegularExpression heading("^## \\[" + QRegularExpression::escape(version) +
                                          "\\] - \\d{4}-\\d{2}-\\d{2}$",
