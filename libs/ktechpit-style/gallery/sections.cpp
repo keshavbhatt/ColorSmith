@@ -562,6 +562,8 @@ QWidget* fields()
     area->textArea()->setPlainText(u"Thank you for your order. Payment within 14 days by bank transfer."_s);
     Field* help = lineField(u"Email"_s, u"name@example.com"_s);
     help->setHelp(u"Used only on the invoices you send."_s);
+    Field* colour = lineField(u"Colour"_s, {}, u"#2a9d8f"_s);
+    setLeadingWidget(colour->lineEdit(), fieldButton(u"palette"_s, u"Choose a colour"_s));
     auto* count = new QSpinBox;
     count->setRange(20, 80);
     count->setValue(42);
@@ -577,6 +579,7 @@ QWidget* fields()
         {u"Read-only"_s, readOnly, true},
         {u"Too long: cut at the end, whole text in the tooltip"_s, tooLong, true},
         {u"Number with a unit"_s, boxed(unit, 140)},
+        {u"With a button at its start"_s, colour, true},
         {u"Password"_s, password, true},
         {u"Several lines: grows, then scrolls"_s, area, true},
         {u"With help"_s, help, true},
