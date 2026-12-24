@@ -3,6 +3,23 @@
 #include <QRegularExpression>
 #include <QtMath>
 
+namespace {
+// From hue in degrees and the rest in percent, without rounding to whole steps of 255 first.
+QColor fromHslPercent(int h, int s, int l) {
+    if (h > 360 || s > 100 || l > 100) {
+        return QColor();
+    }
+    return QColor::fromHslF((h % 360) / 360.0, s / 100.0, l / 100.0);
+}
+
+QColor fromHsvPercent(int h, int s, int v) {
+    if (h > 360 || s > 100 || v > 100) {
+        return QColor();
+    }
+    return QColor::fromHsvF((h % 360) / 360.0, s / 100.0, v / 100.0);
+}
+}
+
 // HEX format
 QString ColorLogic::colorToHex(const QColor &color) {
     // Include alpha if not fully opaque
@@ -77,7 +94,7 @@ QColor ColorLogic::hslStringToColor(const QString &hslString) {
         int h = match.captured(1).toInt();
         int s = match.captured(2).toInt();
         int l = match.captured(3).toInt();
-        return QColor::fromHsl(h, qRound(s * 2.55), qRound(l * 2.55));
+        return fromHslPercent(h, s, l);
     }
     return QColor();
 }
@@ -99,8 +116,10 @@ QColor ColorLogic::hslaStringToColor(const QString &hslaString) {
         int s = match.captured(2).toInt();
         int l = match.captured(3).toInt();
         qreal a = match.captured(4).toDouble();
-        QColor color = QColor::fromHsl(h, qRound(s * 2.55), qRound(l * 2.55));
-        color.setAlphaF(a);
+        QColor color = fromHslPercent(h, s, l);
+        if (color.isValid()) {
+            color.setAlphaF(a);
+        }
         return color;
     }
     return QColor();
@@ -121,7 +140,7 @@ QColor ColorLogic::hsvStringToColor(const QString &hsvString) {
         int h = match.captured(1).toInt();
         int s = match.captured(2).toInt();
         int v = match.captured(3).toInt();
-        return QColor::fromHsv(h, qRound(s * 2.55), qRound(v * 2.55));
+        return fromHsvPercent(h, s, v);
     }
     return QColor();
 }
@@ -143,7 +162,10 @@ QColor ColorLogic::cmykStringToColor(const QString &cmykString) {
         int m = match.captured(2).toInt();
         int y = match.captured(3).toInt();
         int k = match.captured(4).toInt();
-        return QColor::fromCmyk(qRound(c * 2.55), qRound(m * 2.55), qRound(y * 2.55), qRound(k * 2.55));
+        if (c > 100 || m > 100 || y > 100 || k > 100) {
+            return QColor();
+        }
+        return QColor::fromCmykF(c / 100.0, m / 100.0, y / 100.0, k / 100.0);
     }
     return QColor();
 }

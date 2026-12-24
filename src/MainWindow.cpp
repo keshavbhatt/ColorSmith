@@ -419,7 +419,7 @@ void MainWindow::onColorPicked(const QColor &color) {
 }
 
 void MainWindow::onPickerError(const QString &message) const {
-  statusBar()->showMessage(message, 3000);
+  statusBar()->showMessage(message, 8000);
 }
 
 void MainWindow::onRandomColorClicked() {

@@ -869,7 +869,8 @@ void GradientMaker::onScreenColorPicked(const QColor &color) {
 }
 
 void GradientMaker::onPickerError(const QString &message) {
-  qWarning() << "Screen picker error:" << message;
+  QToolTip::showText(m_colorPickerBtn->mapToGlobal(m_colorPickerBtn->rect().bottomLeft()), message,
+                     m_colorPickerBtn, QRect(), 6000);
 }
 
 void GradientMaker::updatePreview() {

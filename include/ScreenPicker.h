@@ -20,6 +20,9 @@ private slots:
     void onPortalResponse(uint response, const QVariantMap &results);
 
 private:
+    void listenTo(const QString &path);
+    static QString unavailableMessage();
+
     QString m_requestPath;
 };
 

@@ -11,6 +11,7 @@
 #include <QGroupBox>
 #include <QSettings>
 #include <QPainter>
+#include <QToolTip>
 #include <QtMath>
 
 ContrastChecker::ContrastChecker(QWidget *parent, const QColor &initialColor)
@@ -371,7 +372,8 @@ void ContrastChecker::onBackgroundColorPicked(const QColor &color) {
 }
 
 void ContrastChecker::onPickerError(const QString &message) {
-  qWarning() << "Screen picker error:" << message;
+  QPushButton *button = sender() == m_textScreenPicker ? m_pickTextColorBtn : m_pickBgColorBtn;
+  QToolTip::showText(button->mapToGlobal(button->rect().bottomLeft()), message, button, QRect(), 6000);
 }
 
 void ContrastChecker::onSwapColors() {
