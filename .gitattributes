@@ -1,0 +1,2 @@
+# The same line endings on every system: the changelog is built into the app and read by a test.
+* text=auto eol=lf
