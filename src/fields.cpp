@@ -63,11 +63,17 @@ public:
         return a != nullptr ? a : new Adornments(edit);
     }
 
-    void setLead(const QString& icon)
+    void setLead(QWidget* widget)
     {
-        delete m_lead;
-        m_lead = new Icon(icon, Tone::Muted, size::icon(), m_edit);
-        m_lead->show();
+        if (m_lead != nullptr && m_lead != widget) {
+            delete m_lead;
+        }
+        m_lead = widget;
+        if (widget != nullptr) {
+            widget->setParent(m_edit);
+            widget->setCursor(Qt::ArrowCursor);
+            widget->show();
+        }
         place();
     }
 
@@ -91,11 +97,12 @@ public:
         const int pad = fieldPadX();
         int start = 0;
         int end = 0;
-        if (Icon* lead = m_lead.data(); lead != nullptr) {
+        if (QWidget* lead = m_lead.data(); lead != nullptr) {
             const QSize s = lead->sizeHint();
-            const int x = rtl ? m_edit->width() - pad - s.width() : pad;
+            const int inset = qobject_cast<Icon*>(lead) != nullptr ? pad : std::max(pad - scaled(4), 3);
+            const int x = rtl ? m_edit->width() - inset - s.width() : inset;
             lead->setGeometry(x, (m_edit->height() - s.height()) / 2, s.width(), s.height());
-            start = s.width() + gap::related();
+            start = s.width() + gap::related() - (pad - inset);
         }
         if (QWidget* trail = m_trail.data(); trail != nullptr && !trail->isHidden()) {
             const QSize s = trail->sizeHint();
@@ -118,7 +125,7 @@ protected:
 
 private:
     QLineEdit* m_edit;
-    QPointer<Icon> m_lead;
+    QPointer<QWidget> m_lead;
     QPointer<QWidget> m_trail;
 };
 
@@ -307,7 +314,12 @@ void Field::setReadOnly(bool readOnly)
 
 void setLeadingIcon(QLineEdit* edit, const QString& icon)
 {
-    Adornments::of(edit)->setLead(icon);
+    Adornments::of(edit)->setLead(new Icon(icon, Tone::Muted, size::icon(), edit));
+}
+
+void setLeadingWidget(QLineEdit* edit, QWidget* widget)
+{
+    Adornments::of(edit)->setLead(widget);
 }
 
 void setTrailingWidget(QLineEdit* edit, QWidget* widget)

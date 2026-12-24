@@ -67,6 +67,9 @@ private:
 
 /// An icon at the start of a line edit, inside its box.
 void setLeadingIcon(QLineEdit* edit, const QString& icon);
+/// A widget at the start of a line edit, inside its box, in place of an icon: a sample of the colour
+/// typed in it that opens a list of others. Null takes it away.
+void setLeadingWidget(QLineEdit* edit, QWidget* widget);
 /// A widget at the end of a line edit, inside its box: a unit, a key cap, a flat icon button made
 /// with fieldButton. An earlier one is removed. The text never runs under it.
 void setTrailingWidget(QLineEdit* edit, QWidget* widget);

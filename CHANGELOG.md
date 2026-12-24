@@ -6,6 +6,8 @@
   setPaint() the line is a wider track painted with a gradient, so it shows what each place on it
   gives, and the knob is a white ring around a colour. New paintChecks(): the checks behind
   see-through colours.
+- New setLeadingWidget(): a widget of the app's own at the start of a field, inside its box, such as a
+  sample of the colour typed in it.
 - New icons: arrow-up-down, blend, clock, contrast, droplet, eraser, file-code, image-down, pipette
   and shuffle.
 - The rail's app tile is named `railBrand` and draws with `tokens(widget)`, so an app can give it
