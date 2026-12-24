@@ -110,7 +110,7 @@ Mixer::Mixer(QWidget* parent)
     }
     m_code->setObjectName(u"code"_s);
     setRole(m_code, Role::Mono);
-    m_copy = new FoldingButton(u"copy"_s, tr("Copy"), tr("Copy the color code"), QKeySequence::Copy, false, this);
+    m_copy = new FoldingButton(u"copy"_s, tr("Copy"), tr("Copy the color code"), QKeySequence::Copy, Kind::Default, this);
     m_fold = iconButton(u"chevron-up"_s, tr("Hide the sliders"), {}, Kind::Flat, Size::Default, this);
     m_fold->setObjectName(u"fold"_s);
     auto* line = new QHBoxLayout;

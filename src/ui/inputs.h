@@ -1,5 +1,7 @@
 #pragma once
 
+#include <tk/ui/buttons.h>
+
 #include <QColor>
 #include <QKeySequence>
 #include <QSpinBox>
@@ -73,11 +75,13 @@ class FoldingButton : public QWidget
     Q_DISABLE_COPY_MOVE(FoldingButton)
 
 public:
-    FoldingButton(const QString& icon, const QString& text, const QString& tip, const QKeySequence& key = {}, bool flat = false,
+    FoldingButton(const QString& icon, const QString& text, const QString& tip, const QKeySequence& key = {}, tk::ui::Kind kind = tk::ui::Kind::Default,
                   QWidget* parent = nullptr);
     ~FoldingButton() override;
 
     void setFolded(bool folded);
+    /// Square at its start, to stand against the button before it.
+    void joinStart();
     [[nodiscard]] QPushButton* full() const { return m_full; }
     [[nodiscard]] QToolButton* bare() const { return m_bare; }
 

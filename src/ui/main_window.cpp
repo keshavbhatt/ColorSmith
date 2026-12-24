@@ -249,22 +249,31 @@ QWidget* MainWindow::buildHome()
     startRow->addWidget(m_mark);
     bar->addWidget(start);
     bar->addStretch();
-    m_pick = button(tr("Pick color"), Kind::Primary, Size::Default, u"pipette"_s, bar);
+    // These two change the color here; the ones after them open a page.
+    auto* color = new QWidget(bar);
+    auto* colorRow = new QHBoxLayout(color);
+    colorRow->setContentsMargins(0, 0, 0, 0);
+    colorRow->setSpacing(1);
+    m_pick = button(tr("Pick color"), Kind::Primary, Size::Default, u"pipette"_s, color);
+    m_pick->setProperty("join", u"end"_s);
     m_pick->setObjectName(u"pick"_s);
     m_pick->setToolTip(tipWithKey(tr("Pick a color from the screen"), kPickKey));
     setBusyWords(m_pick, tr("Picking..."));
     connect(m_pick, &QPushButton::clicked, this, &MainWindow::pickColor);
-    bar->addWidget(m_pick);
-    auto* random = new FoldingButton(u"shuffle"_s, tr("Random"), tr("Random color"), kRandomKey, false, bar);
-    auto* gradient = new FoldingButton(u"blend"_s, tr("Gradient"), tr("Gradient maker"), kGradientKey, false, bar);
-    auto* contrast = new FoldingButton(u"contrast"_s, tr("Contrast"), tr("Contrast checker"), kContrastKey, false, bar);
+    auto* random = new FoldingButton(u"shuffle"_s, tr("Random"), tr("Random color"), kRandomKey, Kind::Primary, color);
+    random->joinStart();
+    colorRow->addWidget(m_pick);
+    colorRow->addWidget(random);
+    bar->addWidget(color);
+    bar->addSeparator();
+    auto* gradient = new FoldingButton(u"blend"_s, tr("Gradient"), tr("Gradient maker"), kGradientKey, Kind::Default, bar);
+    auto* contrast = new FoldingButton(u"contrast"_s, tr("Contrast"), tr("Contrast checker"), kContrastKey, Kind::Default, bar);
     connect(random, &FoldingButton::clicked, this, &MainWindow::randomColor);
     connect(gradient, &FoldingButton::clicked, this, [this] { open(Page::Gradient); });
     connect(contrast, &FoldingButton::clicked, this, [this] { open(Page::Contrast); });
     m_tools = {random, gradient, contrast};
-    for (FoldingButton* tool : std::as_const(m_tools)) {
-        bar->addWidget(tool);
-    }
+    bar->addWidget(gradient);
+    bar->addWidget(contrast);
     bar->addStretch();
     m_menuSide = new QWidget(bar);
     auto* menuRow = new QHBoxLayout(m_menuSide);
@@ -347,7 +356,7 @@ MainWindow::Tool MainWindow::buildTool(const QString& title, QWidget* content)
     column->setContentsMargins(0, 0, 0, 0);
     column->setSpacing(0);
     auto* bar = new ToolBar(tool.page);
-    tool.back = new FoldingButton(u"arrow-left"_s, tr("Back"), tr("Back to the color"), kBackKey, true, bar);
+    tool.back = new FoldingButton(u"arrow-left"_s, tr("Back"), tr("Back to the color"), kBackKey, Kind::Flat, bar);
     connect(tool.back, &FoldingButton::clicked, this, &MainWindow::back);
     bar->addWidget(tool.back);
     bar->addWidget(label(title, Role::Heading, Tone::Text, bar));

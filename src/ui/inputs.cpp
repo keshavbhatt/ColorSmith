@@ -267,10 +267,10 @@ void ChannelRow::addWidget(QWidget* widget)
 
 // ---- FoldingButton ----
 
-FoldingButton::FoldingButton(const QString& icon, const QString& text, const QString& tip, const QKeySequence& key, bool flat, QWidget* parent)
+FoldingButton::FoldingButton(const QString& icon, const QString& text, const QString& tip, const QKeySequence& key, Kind kind, QWidget* parent)
     : QWidget(parent)
-    , m_full(button(text, flat ? Kind::Flat : Kind::Default, Size::Default, icon, this))
-    , m_bare(iconButton(icon, tip, {}, flat ? Kind::Flat : Kind::Default, Size::Default, this))
+    , m_full(button(text, kind, Size::Default, icon, this))
+    , m_bare(iconButton(icon, tip, {}, kind, Size::Default, this))
 {
     auto* row = new QHBoxLayout(this);
     row->setContentsMargins(0, 0, 0, 0);
@@ -284,6 +284,12 @@ FoldingButton::FoldingButton(const QString& icon, const QString& text, const QSt
 }
 
 FoldingButton::~FoldingButton() = default;
+
+void FoldingButton::joinStart()
+{
+    m_full->setProperty("join", u"start"_s);
+    m_bare->setProperty("join", u"start"_s);
+}
 
 void FoldingButton::setFolded(bool folded)
 {
