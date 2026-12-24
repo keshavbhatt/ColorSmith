@@ -2,6 +2,8 @@
 
 ## 0.2.0 (unreleased)
 
+- New `Config::adjustTokens`: an app may change the finished colours each time they are worked out,
+  so a whole window can take the colours of what it shows. Set again with `setConfig`.
 - New LineSlider: a value set along a thin line, by a press, a drag, the keys or the wheel. With
   setPaint() the line is a wider track painted with a gradient, so it shows what each place on it
   gives, and the knob is a white ring around a colour. New paintChecks(): the checks behind

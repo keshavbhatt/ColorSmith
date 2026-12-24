@@ -497,6 +497,25 @@ private Q_SLOTS:
         line.setIcon({});
         QCOMPARE(mark->icon(), stateIcon);
     }
+
+    // An app may change the finished colours; it is asked again on every theme switch, and what
+    // is drawn follows.
+    void anAppAdjustsTheFinishedColours()
+    {
+        const Config before = config();
+        const Theme theme = tk::ui::theme();
+        Config dyed = before;
+        dyed.adjustTokens = [](Tokens& t) { t.bg = t.dark ? QColor(0x1B1028) : QColor(0xE8DDF4); };
+        setConfig(dyed);
+        setTheme(Theme::Dark);
+        QCOMPARE(tokens().bg, QColor(0x1B1028));
+        QCOMPARE(QApplication::palette().color(QPalette::Window), QColor(0x1B1028));
+        setTheme(Theme::Light);
+        QCOMPARE(tokens().bg, QColor(0xE8DDF4));
+        setConfig(before);
+        setTheme(theme);
+        QVERIFY(tokens().bg != QColor(0xE8DDF4));
+    }
 };
 
 QTEST_MAIN(TextRolesTest)

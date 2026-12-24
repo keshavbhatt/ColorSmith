@@ -69,6 +69,11 @@ struct Config
     /// and `setTextSize`, after `init`.
     std::function<void(Theme)> storeTheme;
     std::function<void(qreal)> storeTextSize;
+    /// Called with the finished tokens each time they are worked out (the start, a theme switch,
+    /// setConfig), before anything is drawn with them: for an app whose whole window takes its
+    /// colours from what it shows, such as a record's cover. The app keeps the contrast itself.
+    /// `Tokens::dark` says which theme is meant. Unset: the module's own colours.
+    std::function<void(Tokens&)> adjustTokens = {};
 };
 
 /// Sets the look up: Fusion under a thin style of our own, the palette, the style sheet, the
