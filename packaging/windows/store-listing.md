@@ -4,7 +4,7 @@ Written by `studio/scripts/msstore_listing.py colorsmith` from the metainfo and 
 
 ## Product name
 
-ColorSmith
+ColorSmith: Color Picker & Palette Maker
 
 ## Short title (up to 50 characters)
 
@@ -118,6 +118,6 @@ Partner Center takes one file per upload: add them one at a time, in order.
 ## Notes for a submission
 
 - The package is `ColorSmith-<version>-x64.msix` from the Windows workflow run of the tagged commit.
-- The name is not reserved yet. After reserving it, copy Package/Identity/Name and the display name from the Product identity page into `AppxManifest.xml.in`.
+- The name (owner, 2026-12-25) is not reserved yet. After reserving it, copy Package/Identity/Name from the Product identity page into `AppxManifest.xml.in`. Start and the taskbar show "ColorSmith".
 - Picking a color from the screen does not work on Windows, so the text leaves it out.
 - `runFullTrust` needs its one-line reason in the submission: "A classic desktop (Win32) app."

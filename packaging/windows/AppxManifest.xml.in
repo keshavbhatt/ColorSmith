@@ -8,13 +8,13 @@
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap rescap">
 
-  <Identity Name="12809keshavnrj.ColorSmith"
+  <Identity Name="12809keshavnrj.ColorSmithColorPickerPaletteMaker"
             Publisher="CN=4537E417-5797-495B-9457-854BBCC482B6"
             Version="@VERSION@"
             ProcessorArchitecture="x64" />
 
   <Properties>
-    <DisplayName>ColorSmith</DisplayName>
+    <DisplayName>ColorSmith: Color Picker &amp; Palette Maker</DisplayName>
     <PublisherDisplayName>keshavnrj</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
