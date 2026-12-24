@@ -16,7 +16,6 @@ class Card;
 class Field;
 class Pane;
 class SegmentBox;
-class StatusLine;
 } // namespace tk::ui
 
 namespace colorsmith::ui {
@@ -140,7 +139,6 @@ private:
     QPushButton* m_pick;
     NumberBox* m_place;
     QPushButton* m_remove;
-    tk::ui::StatusLine* m_least;
     tk::ui::SegmentBox* m_kind;
     NumberBox* m_rotation;
     QWidget* m_rotationField;

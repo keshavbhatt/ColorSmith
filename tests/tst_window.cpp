@@ -286,6 +286,21 @@ private Q_SLOTS:
         QCOMPARE(rig.window.page(), MainWindow::Page::Home);
     }
 
+    void aThirdStopMovesNothing()
+    {
+        Rig rig(m_data->path());
+        rig.window.open(MainWindow::Page::Gradient);
+        GradientPage* page = rig.window.gradientPage();
+        page->setGradient(core::Gradient({{Qt::red, 0}, {Qt::blue, 100}}, false, 90));
+        QTest::qWait(20);
+        auto* kind = page->findChild<tk::ui::SegmentBox*>();
+        QVERIFY(kind != nullptr);
+        const QPoint before = kind->mapTo(page, QPoint());
+        page->setGradient(core::Gradient({{Qt::red, 0}, {Qt::green, 50}, {Qt::blue, 100}}, false, 90));
+        QTest::qWait(20);
+        QCOMPARE(kind->mapTo(page, QPoint()), before);
+    }
+
     void fullScreenGoesBackToTheGradient()
     {
         Rig rig(m_data->path());

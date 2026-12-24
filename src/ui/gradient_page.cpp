@@ -306,7 +306,6 @@ void GradientView::paintEvent(QPaintEvent* /*event*/)
         // The button is drawn on the gradient, so it gets a surface of its own.
         const QRectF under = m_overlay->geometry();
         const qreal corner = radius::button(m_overlay->height());
-        paintShadow(&p, under, corner);
         p.setPen(QPen(tokens(this).borderRaised, 1.0));
         p.setBrush(tokens(this).elevated);
         p.drawRoundedRect(under.adjusted(-0.5, -0.5, 0.5, 0.5), corner, corner);
@@ -386,10 +385,7 @@ GradientPage::GradientPage(const ToolHost& host, QWidget* parent)
     m_place->setSuffix(u"%"_s);
     one->addWidget(new Field(tr("Position"), m_place, m_panel));
     m_remove = button(tr("Remove stop"), Kind::Default, Size::Default, u"trash"_s, m_panel);
-    m_remove->setToolTip(tipWithKey(tr("Remove the chosen stop"), Qt::Key_Delete));
     one->addWidget(m_remove);
-    m_least = statusLine(State::Note, tr("A gradient needs at least two stops."), {}, m_panel);
-    one->addWidget(m_least);
     panel->addLayout(one);
     auto* shape = new QVBoxLayout;
     shape->setSpacing(gap::items());
@@ -535,7 +531,9 @@ void GradientPage::show()
     m_rotationField->setVisible(!m_gradient.isRadial());
     const bool least = m_gradient.stops().size() <= core::Gradient::kLeastStops;
     m_remove->setEnabled(!least);
-    m_least->setVisible(least);
+    // In the tooltip: a line that comes and goes would move everything under it.
+    m_remove->setToolTip(least ? tr("A gradient needs at least two stops") : tipWithKey(tr("Remove the chosen stop"), Qt::Key_Delete));
+    m_remove->setAccessibleDescription(least ? tr("A gradient needs at least two stops") : QString());
 }
 
 void GradientPage::setGradient(const core::Gradient& gradient)
@@ -563,6 +561,7 @@ void GradientPage::removeChosen()
     const core::Gradient before = m_gradient;
     const int chosen = m_chosen;
     if (!m_gradient.removeStop(m_chosen)) {
+        showToast(window(), tr("A gradient needs at least two stops"));
         return;
     }
     choose(std::min(m_chosen, static_cast<int>(m_gradient.stops().size()) - 1));
