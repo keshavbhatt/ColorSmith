@@ -188,6 +188,11 @@ tk::ui::Sheet* showSettings(QWidget* window)
     return sheet;
 }
 
+void openDonatePage()
+{
+    QDesktopServices::openUrl(QUrl(kDonatePage));
+}
+
 tk::ui::Sheet* showAbout(QWidget* window)
 {
     tk::ui::AboutInfo info;

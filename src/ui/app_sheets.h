@@ -8,6 +8,8 @@
 namespace colorsmith::ui {
 
 [[nodiscard]] QString appVersion();
+/// Opens the donation page, the one the About sheet leads to, in the browser.
+void openDonatePage();
 /// The changes the bundled changelog tells of, newest first.
 [[nodiscard]] QList<tk::ui::Release> changelogReleases(const QString& markdown);
 [[nodiscard]] QList<tk::ui::ShortcutGroup> shortcutGroups();

@@ -21,6 +21,7 @@
 #include <QApplication>
 #include <QClipboard>
 #include <QComboBox>
+#include <QDesktopServices>
 #include <QLineEdit>
 #include <QMenu>
 #include <QPushButton>
@@ -32,6 +33,7 @@
 #include <QTest>
 #include <QToolButton>
 
+#include <algorithm>
 #include <memory>
 
 using namespace Qt::StringLiterals;
@@ -116,6 +118,17 @@ QString clipboard()
 }
 
 } // namespace
+
+class UrlCatcher : public QObject
+{
+    Q_OBJECT
+
+public:
+    QList<QUrl> urls;
+
+public Q_SLOTS:
+    void open(const QUrl& url) { urls.append(url); }
+};
 
 class WindowTest : public QObject
 {
@@ -582,6 +595,23 @@ private Q_SLOTS:
         QVERIFY(divider->isVisible());
         QTest::mouseClick(fold, Qt::LeftButton);
         QVERIFY(!rig.window.mixer()->isFolded());
+    }
+
+    void donateOpensTheDonationPage()
+    {
+        Rig rig(m_data->path());
+        const auto items = rig.window.mainMenu()->actions();
+        const auto donate = std::find_if(items.begin(), items.end(), [](const QAction* item) { return item->text().startsWith(u"Donate"); });
+        QVERIFY(donate != items.end());
+        QVERIFY(!(*donate)->icon().isNull());
+        UrlCatcher browser;
+        QDesktopServices::setUrlHandler(u"https"_s, &browser, "open");
+        (*donate)->trigger();
+        const bool opened = QTest::qWaitFor([&browser] { return !browser.urls.isEmpty(); }, 1000);
+        QDesktopServices::unsetUrlHandler(u"https"_s);
+        QVERIFY(opened);
+        QCOMPARE(browser.urls.size(), 1);
+        QVERIFY(browser.urls.constFirst().toString().contains(u"paypal.com"));
     }
 
     void whatIsNewIsShownOnceAfterAnUpdate()

@@ -30,7 +30,8 @@ cannot work.
 - **Pick a color on Windows**: the screen stands still, a magnifier shows each pixel with its color
   code, and a click picks it. The arrow keys move one pixel at a time.
 - **An AppImage**: one file that runs on most Linux distributions from 2022 on, with nothing to install.
-- **What's new**, **Report a problem** and **More apps from Ktechpit** in the new main menu (F10).
+- **What's new**, **Report a problem** and **More apps from Ktechpit** in the new main menu
+  (F10), and **Donate** for those who want to support the work.
 
 ### Changed
 

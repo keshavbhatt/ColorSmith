@@ -466,6 +466,7 @@ QMenu* MainWindow::mainMenu()
     menu->addSeparator();
     item(u"sparkles"_s, tr("What's new"), {}, [this] { showWhatsNew(this); });
     item(u"bug"_s, tr("Report a problem"), {}, [this] { showReport(this); });
+    item(u"heart"_s, tr("Donate"), {}, [] { openDonatePage(); });
     item(u"info"_s, tr("About ColorSmith"), {}, [this] { showAbout(this); });
     item(u"layout-grid"_s, tr("More apps from Ktechpit"), {}, [this] { showMoreApps(this); });
     menu->addSeparator();
