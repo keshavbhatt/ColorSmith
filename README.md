@@ -64,7 +64,7 @@ Ctrl+K lists them all. The main ones:
 | `Esc` or `Alt+Left` | Back to the color |
 | `Ctrl+F` | Find a color in the palette |
 | `F2` / `Alt+Up`, `Alt+Down` / `Delete` | Name, move or remove the chosen color |
-| `Ctrl+M` | More room for the palette |
+| `Ctrl+M` | Hide or show the sliders |
 
 In a number field, the up and down keys change it by 1, with `Alt` by 5, with `Shift` by 10, and
 `PageUp` and `PageDown` by 25.
