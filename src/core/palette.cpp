@@ -41,7 +41,11 @@ QString cssName(const QString& name)
 
 QString shownName(const PaletteColor& color)
 {
-    return color.name.isEmpty() ? QCoreApplication::translate("Palette", "near %1").arg(nearestName(color.color)) : color.name;
+    if (!color.name.isEmpty()) {
+        return color.name;
+    }
+    const QString nearest = nearestName(color.color);
+    return isStandard(color.color) ? nearest : QCoreApplication::translate("Palette", "near %1").arg(nearest);
 }
 
 QList<int> placesShown(const QList<PaletteColor>& colors, const QString& needle, Order order)

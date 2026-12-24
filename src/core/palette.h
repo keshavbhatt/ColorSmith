@@ -31,7 +31,8 @@ struct Palette
     bool operator==(const Palette&) const = default;
 };
 
-/// "Sunset pink" for a color with a name, else "near crimson".
+/// "Sunset pink" for a color with a name, else "near crimson", or "crimson" when it is
+/// just that.
 [[nodiscard]] QString shownName(const PaletteColor& color);
 
 enum class Order

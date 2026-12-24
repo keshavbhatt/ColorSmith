@@ -7,6 +7,7 @@
 #include <QJsonObject>
 #include <QRegularExpression>
 
+#include <algorithm>
 #include <cmath>
 #include <limits>
 
@@ -64,6 +65,11 @@ const QList<NamedColor>& standardColors()
 {
     static const QList<NamedColor> colors = loadStandard();
     return colors;
+}
+
+bool isStandard(const QColor& color)
+{
+    return std::ranges::any_of(standardColors(), [&color](const NamedColor& one) { return one.color.rgba() == color.rgba(); });
 }
 
 QString nearestName(const QColor& color)

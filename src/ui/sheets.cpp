@@ -173,7 +173,7 @@ public:
 
         auto* found = new QVBoxLayout;
         found->setSpacing(gap::small());
-        found->addWidget(label(tr("Colors found"), Role::Body, Tone::Text, this));
+        found->addWidget(label(tr("Colors found"), Role::Small, Tone::Muted, this));
         auto* place = new QWidget(this);
         place->setFixedHeight(m_strip->height());
         m_place = new QStackedLayout(place);

@@ -16,5 +16,7 @@ struct NamedColor
 [[nodiscard]] const QList<NamedColor>& standardColors();
 /// The standard color that looks most like `color`, in lower case: "midnight blue".
 [[nodiscard]] QString nearestName(const QColor& color);
+/// Whether `color` is one of the standard colors itself.
+[[nodiscard]] bool isStandard(const QColor& color);
 
 } // namespace colorsmith::core
