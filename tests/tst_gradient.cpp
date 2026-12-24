@@ -87,7 +87,11 @@ private slots:
     void randomOnesAreWhole()
     {
         for (int i = 0; i < 300; ++i) {
-            const Gradient g = Gradient::random();
+            Gradient from;
+            from.setRadial(i % 2 == 1);
+            const Gradient g = from.randomized();
+            QCOMPARE(g.isRadial(), from.isRadial());
+            QVERIFY(!g.isRadial() || g.rotation() == from.rotation());
             QVERIFY(g.stops().size() >= 2 && g.stops().size() <= 4);
             QCOMPARE(g.stops().constFirst().at, 0);
             QCOMPARE(g.stops().constLast().at, 100);

@@ -576,7 +576,7 @@ void GradientPage::makeRandom()
 {
     const core::Gradient before = m_gradient;
     m_chosen = 0;
-    setGradient(core::Gradient::random());
+    setGradient(m_gradient.randomized());
     showToast(window(), tr("Random gradient made"), tr("Undo"), [this, before] { setGradient(before); });
 }
 

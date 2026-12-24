@@ -51,7 +51,9 @@ public:
     [[nodiscard]] QString svgDefinition() const;
     [[nodiscard]] QString svgFile(const QSize& size) const;
 
-    [[nodiscard]] static Gradient random();
+    /// New colors, stops and rotation in the same type. A radial one keeps the rotation, which
+    /// would otherwise change unseen.
+    [[nodiscard]] Gradient randomized() const;
 
     bool operator==(const Gradient&) const = default;
 

@@ -221,7 +221,7 @@ QString Gradient::svgFile(const QSize& size) const
            u">\n  </defs>\n  <rect width=\"%1\" height=\"%2\" fill=\"url(#grad)\" />\n</svg>\n"_s.arg(w, h);
 }
 
-Gradient Gradient::random()
+Gradient Gradient::randomized() const
 {
     QRandomGenerator* chance = QRandomGenerator::global();
     const int count = chance->bounded(2, 5);
@@ -232,7 +232,7 @@ Gradient Gradient::random()
         const QColor color = QColor::fromHsl(((hue + (i * step)) % 360 + 360) % 360, chance->bounded(150, 245), chance->bounded(90, 185));
         stops.append({color.toRgb(), i * 100 / (count - 1)});
     }
-    return {stops, chance->bounded(4) == 0, chance->bounded(24) * 15};
+    return {stops, m_radial, m_radial ? m_rotation : chance->bounded(24) * 15};
 }
 
 } // namespace colorsmith::core
