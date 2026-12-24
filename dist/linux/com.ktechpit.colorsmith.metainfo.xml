@@ -136,6 +136,7 @@
           <li>Undo after removing a color or a palette</li>
           <li>Settings for the theme and the size of text and controls</li>
           <li>Opening a palette file makes a new palette and no longer erases the open one</li>
+          <li>The red, green, blue and opacity sliders show the color you get at every place on them</li>
           <li>Pick color says so when the desktop cannot pick from the screen, instead of doing nothing</li>
           <li>HSL, HSV and CMYK codes are exact, pasted and copied</li>
         </ul>

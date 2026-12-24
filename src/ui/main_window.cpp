@@ -10,6 +10,7 @@
 #include "ui/mixer.h"
 #include "ui/palette_card.h"
 #include "ui/palette_view.h"
+#include "ui/still_picker.h"
 
 #include <tk/ui/ui.h>
 
@@ -151,6 +152,7 @@ MainWindow::MainWindow(core::PaletteStore* store, core::Settings* settings, QWid
     , m_store(store)
     , m_settings(settings)
     , m_picker(new ScreenPicker(this))
+    , m_stillPicker(new StillPicker(this))
     , m_pickLimit(new QTimer(this))
     , m_pages(new QStackedWidget(this))
 {
@@ -187,19 +189,24 @@ MainWindow::MainWindow(core::PaletteStore* store, core::Settings* settings, QWid
     m_pickLimit->setSingleShot(true);
     m_pickLimit->setInterval(kPickLimit);
     connect(m_pickLimit, &QTimer::timeout, this, &MainWindow::endPick);
-    connect(m_picker, &ScreenPicker::cancelled, this, &MainWindow::endPick);
-    connect(m_picker, &ScreenPicker::errorOccurred, this, [this](const QString& message) {
+    const auto fail = [this](const QString& message) {
         endPick();
         showToast(this, message, {}, {}, State::Error);
-    });
-    connect(m_picker, &ScreenPicker::colorPicked, this, [this](const QColor& color) {
+    };
+    const auto take = [this](const QColor& color) {
         const auto use = m_pickUse;
         endPick();
         if (use) {
             use(color);
             m_store->addRecent(color);
         }
-    });
+    };
+    connect(m_picker, &ScreenPicker::cancelled, this, &MainWindow::endPick);
+    connect(m_picker, &ScreenPicker::errorOccurred, this, fail);
+    connect(m_picker, &ScreenPicker::colorPicked, this, take);
+    connect(m_stillPicker, &StillPicker::cancelled, this, &MainWindow::endPick);
+    connect(m_stillPicker, &StillPicker::errorOccurred, this, fail);
+    connect(m_stillPicker, &StillPicker::colorPicked, this, take);
 
     buildActions();
     qApp->installEventFilter(this);
@@ -602,6 +609,10 @@ void MainWindow::pick(QAbstractButton* button, std::function<void(const QColor&)
     m_pickButton = button;
     m_pickUse = std::move(use);
     setBusy(button, tr("Picking..."));
+    if (m_picksItself) {
+        m_stillPicker->pickColor(m_mixer->format());
+        return;
+    }
     m_pickLimit->start();
     m_picker->pickColor();
 }

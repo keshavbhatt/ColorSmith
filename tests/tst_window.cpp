@@ -11,6 +11,7 @@
 #include "ui/palette_card.h"
 #include "ui/palette_view.h"
 #include "ui/sheets.h"
+#include "ui/still_picker.h"
 
 #include "AppCatalog.h"
 
@@ -25,6 +26,7 @@
 #include <QPushButton>
 #include <QScrollArea>
 #include <QScrollBar>
+#include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
@@ -382,6 +384,7 @@ private Q_SLOTS:
     void aDesktopThatCannotPickIsToldAndTheButtonComesBack()
     {
         Rig rig(m_data->path());
+        rig.window.setPicksItself(false);
         const QColor before = rig.window.mixer()->color();
         auto* pick = rig.window.findChild<QPushButton*>(u"pick"_s);
         QVERIFY(pick != nullptr);
@@ -390,6 +393,110 @@ private Q_SLOTS:
         QTRY_COMPARE(pick->text(), u"Pick color"_s);
         QVERIFY(pick->isEnabled());
         QCOMPARE(rig.window.mixer()->color(), before);
+    }
+
+    void theTracksShowWhatEachPlaceGives()
+    {
+        Rig rig(m_data->path());
+        rig.window.mixer()->setColor(QColor(224, 64, 123, 140));
+        const auto rows = rig.window.mixer()->findChildren<ChannelRow*>();
+        QCOMPARE(rows.size(), 4);
+        QCOMPARE(rows.at(1)->slider()->paintStops().constFirst().second, QColor(224, 0, 123));
+        QCOMPARE(rows.at(1)->slider()->paintStops().constLast().second, QColor(224, 255, 123));
+        QCOMPARE(rows.at(3)->slider()->paintStops().constFirst().second, QColor(224, 64, 123, 0));
+        QCOMPARE(rows.at(3)->slider()->paintStops().constLast().second, QColor(224, 64, 123));
+    }
+
+    void pickingFromAStillScreen()
+    {
+        Rig rig(m_data->path());
+        rig.window.setPicksItself(true);
+        const auto start = [&rig]() -> StillScreen* {
+            rig.window.pickColor();
+            const auto screens = rig.window.stillPicker()->screens();
+            return screens.isEmpty() ? nullptr : screens.constFirst();
+        };
+        const QColor before = rig.window.mixer()->color();
+        auto* pick = rig.window.findChild<QPushButton*>(u"pick"_s);
+        QPointer<StillScreen> still = start();
+        QVERIFY(still != nullptr);
+        QCOMPARE(pick->text(), u"Picking..."_s);
+        QTest::keyClick(still, Qt::Key_Escape);
+        QVERIFY(rig.window.stillPicker()->screens().isEmpty());
+        QCOMPARE(pick->text(), u"Pick color"_s);
+        QCOMPARE(rig.window.mixer()->color(), before);
+        QTRY_VERIFY(still == nullptr);
+
+        still = start();
+        QVERIFY(still != nullptr);
+        QTest::mouseClick(still, Qt::RightButton, {}, QPoint(50, 300));
+        QVERIFY(rig.window.stillPicker()->screens().isEmpty());
+
+        still = start();
+        QVERIFY(still != nullptr);
+        QTest::mouseClick(still->cancelButton(), Qt::LeftButton);
+        QVERIFY(rig.window.stillPicker()->screens().isEmpty());
+        QCOMPARE(rig.window.mixer()->color(), before);
+
+        still = start();
+        QVERIFY(still != nullptr);
+        still->aimAt({40, 300});
+        const QColor expected = still->color();
+        QTest::keyClick(still, Qt::Key_Return);
+        QVERIFY(rig.window.stillPicker()->screens().isEmpty());
+        QCOMPARE(rig.window.mixer()->color(), expected);
+        QCOMPARE(pick->text(), u"Pick color"_s);
+    }
+
+    void theStillScreenOnAScaledDisplay()
+    {
+        QImage picture(1200, 900, QImage::Format_RGB32);
+        for (int y = 0; y < picture.height(); ++y) {
+            for (int x = 0; x < picture.width(); ++x) {
+                picture.setPixelColor(x, y, QColor(x % 256, y % 256, 7));
+            }
+        }
+        StillScreen still(picture, QRect(0, 0, 800, 560), u"cmyk"_s, nullptr);
+        still.resize(800, 600);
+        still.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&still));
+        QSignalSpy picked(&still, &StillScreen::picked);
+
+        QTest::mouseClick(&still, Qt::LeftButton, {}, QPoint(100, 300));
+        QCOMPARE(picked.size(), 1);
+        QCOMPARE(picked.at(0).at(0).value<QColor>(), QColor(150, 450 % 256, 7));
+        still.aimAt({150, 450});
+        QTest::keyClick(&still, Qt::Key_Right);
+        QCOMPARE(still.aim(), QPoint(151, 450));
+        QTest::keyClick(&still, Qt::Key_Down, Qt::ShiftModifier);
+        QCOMPARE(still.aim(), QPoint(151, 460));
+
+        const QList<QPoint> corners{{0, 0}, {1199, 0}, {0, 899}, {1199, 899}, {600, 450}};
+        for (const QPoint& corner : corners) {
+            still.aimAt(corner);
+            QVERIFY(still.rect().contains(still.loupeBox()));
+            const QString found = faults(&still);
+            QVERIFY2(found.isEmpty(), qPrintable(found));
+        }
+        still.aimAt({600, 450});
+        const QPoint loupe = still.loupeBox().topLeft();
+        const QImage shown = still.grab().toImage();
+        bool seen = false;
+        for (int y = 0; y < 150 && !seen; ++y) {
+            seen = shown.pixelColor(loupe + QPoint(still.loupeBox().width() / 2, y)) == still.color();
+        }
+        QVERIFY2(seen, "the magnifier hides the pixel it picks");
+        still.aimAt({-5, 5000});
+        QCOMPARE(still.aim(), QPoint(0, 899));
+
+        still.aimAt({600, 450});
+        const bool wasHigh = still.bar()->y() < 300;
+        const QRect bar = still.bar()->geometry();
+        still.aimAt(bar.center() * 3 / 2);
+        QCOMPARE(still.bar()->geometry(), bar);
+        still.aimAt({5, bar.center().y() * 3 / 2});
+        QVERIFY((still.bar()->y() < 300) != wasHigh);
+        QVERIFY(still.bar()->geometry().bottom() < 560);
     }
 
     void pickedColorsGoWhereTheyWereAskedFor()

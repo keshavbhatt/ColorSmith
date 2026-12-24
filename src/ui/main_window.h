@@ -28,6 +28,7 @@ class GradientPage;
 class GradientView;
 class Mixer;
 class PaletteCard;
+class StillPicker;
 
 /// The bar between the sliders and the palette. Dragged down it gives the sliders room, dragged up
 /// past what they need it folds them, and down again it brings them back.
@@ -90,6 +91,9 @@ public:
     [[nodiscard]] GradientPage* gradientPage() const { return m_gradient; }
     [[nodiscard]] ContrastPage* contrastPage() const { return m_contrast; }
     [[nodiscard]] ScreenPicker* picker() const { return m_picker; }
+    [[nodiscard]] StillPicker* stillPicker() const { return m_stillPicker; }
+    /// Whether to pick from a still picture of the screens instead of asking the desktop, as on Windows.
+    void setPicksItself(bool itself) { m_picksItself = itself; }
     [[nodiscard]] QMenu* mainMenu();
     void openMainMenu();
 
@@ -128,6 +132,12 @@ private:
     core::PaletteStore* m_store;
     core::Settings* m_settings;
     ScreenPicker* m_picker;
+    StillPicker* m_stillPicker;
+#ifdef Q_OS_WIN
+    bool m_picksItself = true;
+#else
+    bool m_picksItself = false;
+#endif
     ToolHost m_host;
     QTimer* m_pickLimit;
     QPointer<QAbstractButton> m_pickButton;

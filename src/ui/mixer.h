@@ -69,6 +69,8 @@ private:
         Code,
     };
     void change(const QColor& color, From from, bool tell = true);
+    /// Each track shows the color every place on it gives.
+    void paintTracks();
     void showCode();
     void readTyped(bool finished);
     void setWrong(bool wrong);

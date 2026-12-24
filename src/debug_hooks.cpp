@@ -9,6 +9,7 @@
 #include "ui/palette_card.h"
 #include "ui/palette_view.h"
 #include "ui/sheets.h"
+#include "ui/still_picker.h"
 
 #include "AppCatalog.h"
 
@@ -90,6 +91,16 @@ const std::map<QString, std::function<void(MainWindow*)>>& places()
              openGradient(w, sunset());
              type(w->gradientPage()->findChild<ui::ColorField*>()->edit(), u"#e0407"_s);
          }},
+        {u"still"_s,
+         [](MainWindow* w) {
+             w->setPicksItself(true);
+             w->pickColor();
+             const QStringList at = qEnvironmentVariable("COLORSMITH_DEBUG_AIM", u"60x200"_s).split(u'x');
+             const auto screens = w->stillPicker()->screens();
+             if (!screens.isEmpty() && at.size() == 2) {
+                 QTimer::singleShot(400, screens.constFirst(), [still = screens.constFirst(), at] { still->aimAt({at.at(0).toInt(), at.at(1).toInt()}); });
+             }
+         }},
         {u"picker"_s,
          [](MainWindow* w) {
              openGradient(w, sunset());
@@ -138,6 +149,9 @@ const std::map<QString, std::function<void(MainWindow*)>>& places()
 /// The window with the menus and popups that are open over it.
 QPixmap picture(QWidget* window)
 {
+    if (const auto screens = static_cast<ui::MainWindow*>(window)->stillPicker()->screens(); !screens.isEmpty()) {
+        return screens.constFirst()->grab();
+    }
     QPixmap grab = window->grab();
     QPainter p(&grab);
     const QWidgetList tops = QApplication::topLevelWidgets();

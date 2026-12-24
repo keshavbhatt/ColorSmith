@@ -27,11 +27,15 @@ cannot work.
   a color field.
 - **Undo** after a color, all colors or a palette is removed, and after a random gradient.
 - **Settings** for the theme and for the size of text and controls.
+- **Pick a color on Windows**: the screen stands still, a magnifier shows each pixel with its color
+  code, and a click picks it. The arrow keys move one pixel at a time.
 - **An AppImage**: one file that runs on most Linux distributions from 2022 on, with nothing to install.
 - **What's new**, **Report a problem** and **More apps from Ktechpit** in the new main menu (F10).
 
 ### Changed
 
+- **Colored sliders** for red, green, blue and opacity: each shows the color you get at every place
+  on it.
 - **A new look**, made for light and dark, that also fits a small window beside your work.
 - **The Gradient maker and the Contrast checker open in the main window**, with Back to return. The
   gradient has more room, and a button to add a stop.

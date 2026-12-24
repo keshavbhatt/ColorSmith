@@ -177,6 +177,7 @@ void Mixer::change(const QColor& color, From from, bool tell)
     m_parts.at(1)->setValue(color.green());
     m_parts.at(2)->setValue(color.blue());
     m_parts.at(3)->setValue(color.alpha());
+    paintTracks();
     m_solid->setEnabled(color.alpha() < 255);
     // Dark colors have few steps of hue left in their numbers: while only the brightness changes,
     // the hue and saturation it began with stay.
@@ -191,6 +192,23 @@ void Mixer::change(const QColor& color, From from, bool tell)
     if (tell && changed) {
         Q_EMIT colorChanged(color);
     }
+}
+
+void Mixer::paintTracks()
+{
+    QColor solid = m_color;
+    solid.setAlpha(255);
+    const auto paint = [&](int part, void (QColor::*set)(int)) {
+        QColor least = solid;
+        QColor most = solid;
+        (least.*set)(0);
+        (most.*set)(255);
+        m_parts.at(part)->slider()->setPaint({{0.0, least}, {1.0, most}}, solid);
+    };
+    paint(0, &QColor::setRed);
+    paint(1, &QColor::setGreen);
+    paint(2, &QColor::setBlue);
+    paint(3, &QColor::setAlpha);
 }
 
 void Mixer::showCode()

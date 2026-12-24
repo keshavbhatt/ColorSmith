@@ -16,9 +16,10 @@ ColorSmith is a color picker and color palette manager for Windows.
 
 ## Description
 
-ColorSmith is a color picker and color palette manager for Windows. Choose a color, read its hex color code or RGB, HSL, HSV and CMYK values, build a palette, generate a CSS gradient and check the contrast of text, all in one small app for designers, web developers and digital artists.
+ColorSmith is a color picker and color palette manager for Windows. Pick a color from the screen, read its hex color code or RGB, HSL, HSV and CMYK values, build a palette, generate a CSS gradient and check the contrast of text, all in one small app for designers, web developers and digital artists.
 
-COLOR PICKER
+COLOR PICKER AND EYEDROPPER
+• Screen color picker: take the color of any pixel on any of your screens, with a magnifier and its color code beside the pointer
 • Color plane: a large hue and saturation plane with a brightness slider beside it
 • RGB sliders with number fields for red, green, blue and alpha, for transparent colors too
 • Fine steps from the keyboard: change a value by 1, 5, 10 or 25
@@ -51,30 +52,30 @@ CONTRAST CHECKER FOR ACCESSIBILITY
 • Hue, saturation and lightness sliders to nudge a color until it passes
 
 MADE FOR DAILY DESIGN WORK
-• Keyboard shortcuts for copying and opening every tool; Ctrl+K lists them
+• Keyboard shortcuts for picking, copying and opening every tool; Ctrl+K lists them
 • Picks up where you left: the last color, palette, format and window size are remembered
 • Light and dark, following your desktop or as you choose, with larger text if you like
 
 ## Product features (up to 20, 200 characters each)
 
-1. Color plane: a large hue and saturation plane with a brightness slider beside it
+1. Screen color picker: take the color of any pixel on any of your screens, with a magnifier and its color code beside the pointer
 2. HEX, RGB, RGBA, HSL, HSLA, HSV and CMYK: see the same color in each format and copy it with one click
 3. Palette from an image: extract the main colors of a photo or a design, as many as you ask for
 4. Linear and radial gradients with as many color stops as you need, at any angle
 5. WCAG contrast ratio of a text color on a background color, as you change them
-6. Keyboard shortcuts for copying and opening every tool; Ctrl+K lists them
-7. RGB sliders with number fields for red, green, blue and alpha, for transparent colors too
+6. Keyboard shortcuts for picking, copying and opening every tool; Ctrl+K lists them
+7. Color plane: a large hue and saturation plane with a brightness slider beside it
 8. Paste any color code: the format is recognised by itself, so hex to RGB or RGB to CMYK takes one paste
 9. Your own color schemes: create, rename and switch between as many palettes as you like
 10. Copy the CSS code, one line that every current browser reads
 11. AA and AAA results for normal and large text, with a preview of both
 12. Picks up where you left: the last color, palette, format and window size are remembered
-13. Fine steps from the keyboard: change a value by 1, 5, 10 or 25
+13. RGB sliders with number fields for red, green, blue and alpha, for transparent colors too
 14. List or grid view: names, HEX, RGB and HSL codes to copy, and the text color that reads best on each
 15. SVG and PNG export, the image in the size you choose
 16. Hue, saturation and lightness sliders to nudge a color until it passes
 17. Light and dark, following your desktop or as you choose, with larger text if you like
-18. Before and after: compare the color you started from with the one you have now
+18. Fine steps from the keyboard: change a value by 1, 5, 10 or 25
 19. Find and order colors by name, code, hue or lightness, and drag them into place
 20. Live preview, also full screen, and random gradients to start from
 
@@ -119,5 +120,4 @@ Partner Center takes one file per upload: add them one at a time, in order.
 
 - The package is `ColorSmith-<version>-x64.msix` from the Windows workflow run of the tagged commit.
 - The name (owner, 2026-12-25) is not reserved yet. After reserving it, copy Package/Identity/Name from the Product identity page into `AppxManifest.xml.in`. Start and the taskbar show "ColorSmith".
-- Picking a color from the screen does not work on Windows, so the text leaves it out.
 - `runFullTrust` needs its one-line reason in the submission: "A classic desktop (Win32) app."

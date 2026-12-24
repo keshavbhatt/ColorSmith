@@ -31,7 +31,8 @@ has an installer and a portable zip.
 ## Features
 
 - **Color picker**: a color plane, a brightness slider, red, green, blue and opacity sliders, and
-  picking from the screen on Linux desktops that offer it, such as GNOME and KDE Plasma.
+  picking from the screen on Windows and on Linux desktops that offer it, such as GNOME and KDE
+  Plasma.
 - **Color codes**: HEX, RGB, RGBA, HSL, HSLA, HSV and CMYK. Paste a code in any of them and it is
   recognised.
 - **Palettes**: as many as you like, as a list or a grid, with names, search and order. Make one from
