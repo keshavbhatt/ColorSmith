@@ -9,6 +9,7 @@ contrast of text. It is built with Qt 6.
   <a href="https://snapcraft.io/colorsmith"><img src="dist/screenshots/badges/snap-store.png" alt="Get it from the Snap Store" height="56"></a>
   <a href="https://flathub.org/apps/com.ktechpit.colorsmith"><img src="dist/screenshots/badges/flathub.png" alt="Get it on Flathub" height="56"></a>
   <a href="https://aur.archlinux.org/packages/colorsmith"><img src="dist/screenshots/badges/aur.png" alt="Get it from the AUR" height="56"></a>
+  <a href="https://github.com/keshavbhatt/ColorSmith/releases/latest"><img src="dist/screenshots/badges/appimage.png" alt="Download the AppImage" height="56"></a>
 </p>
 
 <!-- screenshots:lead:begin -->
@@ -24,6 +25,22 @@ contrast of text. It is built with Qt 6.
 | [Snap Store](https://snapcraft.io/colorsmith) | `sudo snap install colorsmith` |
 | [Flathub](https://flathub.org/apps/com.ktechpit.colorsmith) | `flatpak install flathub com.ktechpit.colorsmith` |
 | [AUR](https://aur.archlinux.org/packages/colorsmith) | `yay -S colorsmith` |
+
+### AppImage
+
+One file with nothing to install, for x86_64 distributions from 2022 on. Download
+`colorsmith-<version>-x86_64.AppImage` from the
+[latest release](https://github.com/keshavbhatt/ColorSmith/releases/latest), then:
+
+```sh
+chmod +x colorsmith-*-x86_64.AppImage
+./colorsmith-*-x86_64.AppImage
+```
+
+To update, download the file of the new release and delete the old one: your palettes and settings
+stay. The `.sha256` file beside it checks the download.
+
+### Windows
 
 For Windows 10 and 11, the [latest release](https://github.com/keshavbhatt/ColorSmith/releases/latest)
 has an installer and a portable zip.
