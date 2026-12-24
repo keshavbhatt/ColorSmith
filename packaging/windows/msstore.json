@@ -8,7 +8,7 @@
   "category": "Developer tools",
   "notes": [
     "The package is `ColorSmith-<version>-x64.msix` from the Windows workflow run of the tagged commit.",
-    "The name (owner, 2026-12-25) is not reserved yet. After reserving it, copy Package/Identity/Name from the Product identity page into `AppxManifest.xml.in`. Start and the taskbar show \"ColorSmith\"."
+    "Store ID 9NKDXVM2KFBN, name reserved 2026-12-25 (submit within three months, or the reservation ends). The identity in `AppxManifest.xml.in` was checked against the Product identity page. Start and the taskbar show \"ColorSmith\"."
   ],
   "keywords": [
     "color picker",

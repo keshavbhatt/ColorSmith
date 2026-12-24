@@ -1,6 +1,6 @@
 # Microsoft Store listing (en-us)
 
-Written by `studio/scripts/msstore_listing.py colorsmith` from the metainfo and `packaging/windows/msstore.json`: change those and run it again, not this file. Pasted into Partner Center by hand (ColorSmith, no Store ID yet). Release text rules apply: nothing about accounts, licences, plans or checkout. Every claim is something the Windows build does; what only Linux does is left out by the spec.
+Written by `studio/scripts/msstore_listing.py colorsmith` from the metainfo and `packaging/windows/msstore.json`: change those and run it again, not this file. Pasted into Partner Center by hand (ColorSmith, Store ID 9NKDXVM2KFBN (reserved, not live yet)). Release text rules apply: nothing about accounts, licences, plans or checkout. Every claim is something the Windows build does; what only Linux does is left out by the spec.
 
 ## Product name
 
@@ -119,5 +119,5 @@ Partner Center takes one file per upload: add them one at a time, in order.
 ## Notes for a submission
 
 - The package is `ColorSmith-<version>-x64.msix` from the Windows workflow run of the tagged commit.
-- The name (owner, 2026-12-25) is not reserved yet. After reserving it, copy Package/Identity/Name from the Product identity page into `AppxManifest.xml.in`. Start and the taskbar show "ColorSmith".
+- Store ID 9NKDXVM2KFBN, name reserved 2026-12-25 (submit within three months, or the reservation ends). The identity in `AppxManifest.xml.in` was checked against the Product identity page. Start and the taskbar show "ColorSmith".
 - `runFullTrust` needs its one-line reason in the submission: "A classic desktop (Win32) app."
