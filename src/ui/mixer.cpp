@@ -111,12 +111,15 @@ Mixer::Mixer(QWidget* parent)
     m_code->setObjectName(u"code"_s);
     setRole(m_code, Role::Mono);
     m_copy = new FoldingButton(u"copy"_s, tr("Copy"), tr("Copy the color code"), QKeySequence::Copy, false, this);
+    m_fold = iconButton(u"chevron-up"_s, tr("Hide the sliders"), {}, Kind::Flat, Size::Default, this);
+    m_fold->setObjectName(u"fold"_s);
     auto* line = new QHBoxLayout;
     line->setSpacing(gap::items());
     line->addWidget(m_alone, 0, Qt::AlignBottom);
     line->addWidget(m_formatField, 0, Qt::AlignBottom);
     line->addWidget(m_codeField, 1, Qt::AlignBottom);
     line->addWidget(m_copy, 0, Qt::AlignBottom);
+    line->addWidget(m_fold, 0, Qt::AlignBottom);
     body()->addLayout(line);
     m_error->hide();
     body()->addWidget(m_error);
@@ -131,6 +134,7 @@ Mixer::Mixer(QWidget* parent)
     connect(m_code, &QLineEdit::editingFinished, this, [this] { readTyped(true); });
     connect(m_pause, &QTimer::timeout, this, [this] { setWrong(!core::readCode(m_code->text())); });
     connect(m_copy, &FoldingButton::clicked, this, &Mixer::copyAsked);
+    connect(m_fold, &QToolButton::clicked, this, &Mixer::foldAsked);
     connect(notifier(), &StyleNotifier::scaleChanged, this, &Mixer::arrange);
     arrange();
     change(QColor(0xE0, 0x40, 0x7B), From::Outside, false);
@@ -242,6 +246,11 @@ void Mixer::setFolded(bool folded)
     arrange();
 }
 
+int Mixer::foldedAway() const
+{
+    return qRound(m_mix->sizeHint().height() / textScale()) - m_extra;
+}
+
 void Mixer::setSmall(bool small)
 {
     m_small = small;
@@ -266,6 +275,10 @@ void Mixer::arrange()
     const int format = m_folded ? (m_small ? 90 : 130) : kFormatWidth;
     m_formatField->setFixedWidth(scaled(format));
     m_copy->setFolded(m_folded && m_small);
+    const QString tip = m_folded ? tr("Show the sliders") : tr("Hide the sliders");
+    setButtonIcon(m_fold, m_folded ? u"chevron-down"_s : u"chevron-up"_s);
+    m_fold->setToolTip(tipWithKey(tip, Qt::CTRL | Qt::Key_M));
+    m_fold->setAccessibleName(tip);
     const int edge = m_small ? gap::groups() : pad::card();
     body()->setContentsMargins(edge, edge, edge, edge);
 }

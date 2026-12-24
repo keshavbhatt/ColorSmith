@@ -61,7 +61,6 @@ PaletteCard::PaletteCard(core::PaletteStore* store, QWidget* parent)
     , m_remove(iconButton(u"trash"_s, tr("Remove the chosen color from the palette"), {}, Kind::Flat, Size::Default, this))
     , m_add(new FoldingButton(u"plus"_s, tr("Add color"), tr("Add the current color to this palette"), {}, false, this))
     , m_more(iconButton(u"ellipsis"_s, tr("More for this palette"), {}, Kind::Flat, Size::Default, this))
-    , m_fold(iconButton(u"chevron-up"_s, tr("More room for the palette"), {}, Kind::Flat, Size::Default, this))
     , m_first(new QHBoxLayout)
     , m_second(new QHBoxLayout)
     , m_room(new QVBoxLayout)
@@ -147,7 +146,6 @@ PaletteCard::PaletteCard(core::PaletteStore* store, QWidget* parent)
     connect(m_remove, &QToolButton::clicked, this, [this] { removeColor(m_view->chosen()); });
     connect(m_add, &FoldingButton::clicked, this, &PaletteCard::addCurrent);
     connect(m_more, &QToolButton::clicked, this, [this] { openMenu(paletteMenu(), m_more, m_more->rect(), true); });
-    connect(m_fold, &QToolButton::clicked, this, &PaletteCard::foldAsked);
     connect(m_fixed, &StatusLine::actionTriggered, this, &PaletteCard::newPalette);
     connect(static_cast<QPushButton*>(m_clear), &QPushButton::clicked, this, [this] {
         m_search->clear();
@@ -246,14 +244,6 @@ bool PaletteCard::isList() const
     return m_view->isList();
 }
 
-void PaletteCard::setFolded(bool folded)
-{
-    const QString tip = folded ? tr("Show the sliders again") : tr("More room for the palette");
-    setButtonIcon(m_fold, folded ? u"chevron-down"_s : u"chevron-up"_s);
-    m_fold->setToolTip(tipWithKey(tip, Qt::CTRL | Qt::Key_M));
-    m_fold->setAccessibleName(tip);
-}
-
 void PaletteCard::setRoom(int width)
 {
     const bool small = width < kSmallUnder;
@@ -281,7 +271,6 @@ void PaletteCard::arrange()
     m_first->addWidget(m_count);
     m_first->addStretch();
     if (m_small) {
-        m_first->addWidget(m_fold);
         m_second->addWidget(m_views);
         m_second->addWidget(m_search);
         m_second->addWidget(m_searchButton);
@@ -290,7 +279,7 @@ void PaletteCard::arrange()
         m_second->addWidget(m_add);
         m_second->addWidget(m_more);
     } else {
-        for (QWidget* part : std::initializer_list<QWidget*>{m_search, m_searchButton, m_views, m_remove, m_add, m_more, m_fold}) {
+        for (QWidget* part : std::initializer_list<QWidget*>{m_search, m_searchButton, m_views, m_remove, m_add, m_more}) {
             m_first->addWidget(part);
         }
     }

@@ -30,7 +30,7 @@ class Mixer;
 class PaletteCard;
 
 /// The bar between the sliders and the palette. Dragged down it gives the sliders room, dragged up
-/// past what they need it folds them.
+/// past what they need it folds them, and down again it brings them back.
 class Divider : public QWidget
 {
     Q_OBJECT
@@ -152,6 +152,7 @@ private:
     Tool m_contrastTool;
     Qt::WindowStates m_before;
     int m_extraBefore = 0;
+    bool m_foldedBefore = false;
     QColor m_contrastFrom;
 };
 

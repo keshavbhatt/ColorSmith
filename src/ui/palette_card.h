@@ -53,8 +53,6 @@ public:
 
     void setList(bool list);
     [[nodiscard]] bool isList() const;
-    /// Shows whether the sliders above are folded away.
-    void setFolded(bool folded);
     /// `width` is the window's, in px at the base text size.
     void setRoom(int width);
 
@@ -72,7 +70,6 @@ public:
 Q_SIGNALS:
     void colorChosen(const QColor& color);
     void listChanged(bool list);
-    void foldAsked();
 
 private:
     enum class Shown
@@ -121,7 +118,6 @@ private:
     QToolButton* m_remove;
     FoldingButton* m_add;
     QToolButton* m_more;
-    QToolButton* m_fold;
     QHBoxLayout* m_first;
     QHBoxLayout* m_second;
     QVBoxLayout* m_room;

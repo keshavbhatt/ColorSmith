@@ -21,7 +21,8 @@ cannot work.
 - **Move colors** by dragging them, or with Alt+Up and Alt+Down.
 - **Copy a whole palette** as codes or as CSS variables.
 - **Add to another palette** from any color's menu.
-- **More room for the palette**: fold the sliders to one line (Ctrl+M), or drag the divider.
+- **More room for the palette**: hide the sliders with the arrow beside the code or
+  Ctrl+M, or drag the divider up. Drag it down to bring them back.
 - **Colors from your palettes** in the Gradient maker and the Contrast checker: press the sample in
   a color field.
 - **Undo** after a color, all colors or a palette is removed, and after a random gradient.

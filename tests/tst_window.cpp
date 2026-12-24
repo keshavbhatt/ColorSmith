@@ -428,10 +428,31 @@ private Q_SLOTS:
         QVERIFY(!rig.window.mixer()->isFolded());
         Q_EMIT divider->dragged(-100);
         Q_EMIT divider->ended();
-        QVERIFY(!divider->isVisible());
-        rig.key(Qt::Key_M, Qt::ControlModifier);
+        QVERIFY2(divider->isVisible(), "it is the way back");
+        const auto drag = [divider](int by) {
+            const QPoint from = divider->rect().center();
+            const QPoint to = divider->mapToGlobal(from) + QPoint(0, by);
+            QTest::mousePress(divider, Qt::LeftButton, {}, from);
+            QTest::mouseMove(divider, divider->mapFromGlobal(to));
+            QTest::mouseRelease(divider, Qt::LeftButton, {}, divider->mapFromGlobal(to));
+        };
+        drag(10);
+        QVERIFY2(rig.window.mixer()->isFolded(), "a slip of the hand");
+        drag(100);
         QVERIFY(!rig.window.mixer()->isFolded());
+        QTRY_COMPARE(rig.window.mixer()->height(), before);
+        divider->setFocus();
+        QTest::keyClick(divider, Qt::Key_Up);
+        QVERIFY(rig.window.mixer()->isFolded());
+        QTest::keyClick(divider, Qt::Key_Down);
+        QVERIFY(!rig.window.mixer()->isFolded());
+        auto* fold = rig.window.mixer()->findChild<QToolButton*>(u"fold"_s);
+        QVERIFY(fold != nullptr);
+        QTest::mouseClick(fold, Qt::LeftButton);
+        QVERIFY(rig.window.mixer()->isFolded());
         QVERIFY(divider->isVisible());
+        QTest::mouseClick(fold, Qt::LeftButton);
+        QVERIFY(!rig.window.mixer()->isFolded());
     }
 
     void whatIsNewIsShownOnceAfterAnUpdate()

@@ -45,6 +45,8 @@ public:
     /// One line: the color, its format and its code.
     void setFolded(bool folded);
     [[nodiscard]] bool isFolded() const { return m_folded; }
+    /// How much lower the card stands folded, in px at the base text size and without the extra room.
+    [[nodiscard]] int foldedAway() const;
     void setSmall(bool small);
     /// Room above what the parts need, given to the area, in px at the base text size.
     void setExtra(int px);
@@ -55,6 +57,7 @@ Q_SIGNALS:
     void colorChanged(const QColor& color);
     void formatChanged(const QString& id);
     void copyAsked();
+    void foldAsked();
 
 private:
     enum class From
@@ -93,6 +96,7 @@ private:
     tk::ui::Field* m_codeField;
     QLineEdit* m_code;
     FoldingButton* m_copy;
+    QToolButton* m_fold;
     tk::ui::StatusLine* m_error;
     QTimer* m_pause;
 };

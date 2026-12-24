@@ -298,7 +298,7 @@ QWidget* MainWindow::buildHome()
     connect(m_mixer, &Mixer::formatChanged, m_palette, &PaletteCard::setFormat);
     connect(m_mixer, &Mixer::copyAsked, this, &MainWindow::copy);
     connect(m_palette, &PaletteCard::colorChosen, m_mixer, &Mixer::setColor);
-    connect(m_palette, &PaletteCard::foldAsked, this, [this] {
+    connect(m_mixer, &Mixer::foldAsked, this, [this] {
         setFolded(!m_mixer->isFolded());
         storeFolded();
     });
@@ -306,24 +306,35 @@ QWidget* MainWindow::buildHome()
         m_settings->setShowsList(list);
         setFolded(m_settings->isFolded(list));
     });
-    connect(m_divider, &Divider::started, this, [this] { m_extraBefore = m_mixer->extra(); });
+    connect(m_divider, &Divider::started, this, [this] {
+        m_foldedBefore = m_mixer->isFolded();
+        m_extraBefore = m_foldedBefore ? -m_mixer->foldedAway() : m_mixer->extra();
+    });
     connect(m_divider, &Divider::dragged, this, [this](int by) {
-        const int wanted = m_extraBefore + qRound(by / textScale());
-        const bool fold = wanted < -kFoldPast;
+        const int moved = qRound(by / textScale());
+        const int wanted = m_extraBefore + moved;
+        const bool fold = m_foldedBefore ? moved < kFoldPast : wanted < -kFoldPast;
         if (fold != m_mixer->isFolded()) {
             m_mixer->setFolded(fold);
-            m_palette->setFolded(fold);
         }
-        m_mixer->setExtra(std::clamp(wanted, 0, kMostExtra));
+        if (!fold) {
+            m_mixer->setExtra(std::clamp(wanted, 0, kMostExtra));
+        }
     });
     connect(m_divider, &Divider::ended, this, [this] {
-        setFolded(m_mixer->isFolded());
         storeFolded();
         m_settings->setSlidersExtra(m_mixer->extra());
     });
     connect(m_divider, &Divider::nudged, this, [this](int by) {
-        m_mixer->setExtra(std::clamp(m_mixer->extra() + by, 0, kMostExtra));
-        m_settings->setSlidersExtra(m_mixer->extra());
+        const bool opens = m_mixer->isFolded() && by > 0;
+        const bool folds = !m_mixer->isFolded() && by < 0 && m_mixer->extra() == 0;
+        if (opens || folds) {
+            setFolded(folds);
+            storeFolded();
+        } else if (!m_mixer->isFolded()) {
+            m_mixer->setExtra(std::clamp(m_mixer->extra() + by, 0, kMostExtra));
+            m_settings->setSlidersExtra(m_mixer->extra());
+        }
     });
     return home;
 }
@@ -531,9 +542,6 @@ void MainWindow::changeEvent(QEvent* event)
 void MainWindow::setFolded(bool folded)
 {
     m_mixer->setFolded(folded);
-    m_palette->setFolded(folded);
-    m_divider->setVisible(!folded);
-    arrange();
 }
 
 void MainWindow::storeFolded()
@@ -568,7 +576,6 @@ void MainWindow::arrange()
     m_contrast->setSmall(small);
     const int edge = small ? gap::groups() : pad::panel();
     m_homeColumn->setContentsMargins(edge, edge, edge, edge);
-    m_homeColumn->setSpacing(m_mixer->isFolded() ? gap::items() : 0);
 }
 
 // ---- the color ----

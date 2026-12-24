@@ -316,7 +316,7 @@ QList<tk::ui::ShortcutGroup> shortcutGroups()
           {u"name"_s, tr("Name the chosen color"), u"F2"_s},
           {u"move"_s, tr("Move the chosen color"), u"Alt+Up;Alt+Down"_s},
           {u"remove"_s, tr("Remove the chosen color"), u"Del"_s},
-          {u"room"_s, tr("More room for the palette"), u"Ctrl+M"_s}}},
+          {u"room"_s, tr("Hide or show the sliders"), u"Ctrl+M"_s}}},
         {u"gradient"_s,
          tr("Gradient maker"),
          {{u"css"_s, tr("Copy the CSS"), u"Ctrl+C"_s},
