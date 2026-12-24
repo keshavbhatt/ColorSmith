@@ -1,5 +1,5 @@
 name: colorsmith
-version: '1.1.1'
+version: '1.2.0'
 title: "ColorSmith: Color Picker & Palette"
 summary: Pick colors, make palettes and CSS gradients
 description: |
@@ -23,6 +23,9 @@ description: |
 
   * **Palette from an image**: extract the main colors of a photo or a design, as many as you ask for.
   * **Your own color schemes**: create, rename and switch between as many palettes as you like.
+  * **List or grid view**: names, HEX, RGB and HSL codes to copy, and the text color that reads best on each.
+  * **Find and order** colors by name, code, hue or lightness, and drag them into place.
+  * **CSS variables**: copy a whole palette for your stylesheet, or as plain codes.
   * **Recently picked colors**: the last 24 are kept for you.
   * **HTML color names**: the standard web colors, ready as a palette.
   * **Import and export** palettes as plain text files.
@@ -30,7 +33,7 @@ description: |
   **CSS gradient generator**
 
   * **Linear and radial gradients** with as many color stops as you need, at any angle.
-  * **Copy the CSS code**, with the prefixes older browsers want.
+  * **Copy the CSS code**, one line that every current browser reads.
   * **SVG and PNG export**, the image in the size you choose.
   * **Live preview**, also full screen, and random gradients to start from.
 
@@ -44,7 +47,7 @@ description: |
 
   * **Keyboard shortcuts** for picking, copying and opening every tool; Ctrl+K lists them.
   * **Picks up where you left**: the last color, palette, format and window size are remembered.
-  * **Light and dark**, following your desktop.
+  * **Light and dark**, following your desktop or as you choose, with larger text if you like.
 
 license: GPL-3.0-or-later
 website: https://ktechpit.com/USS/public/product.php?slug=colorsmith

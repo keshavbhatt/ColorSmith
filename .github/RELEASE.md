@@ -1,6 +1,6 @@
 # Releasing ColorSmith
 
-1. Set the version in `CMakeLists.txt`, `include/version.h` and `snap/snapcraft.yaml`, and add the
+1. Set the version in `CMakeLists.txt` and `snap/snapcraft.yaml`, and add the
    notes to `CHANGELOG.md` and `dist/linux/com.ktechpit.colorsmith.metainfo.xml`.
    `tst_changelog` fails while they disagree.
 2. `scripts/dev-build.sh --tests`

@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(colorsmith
-    VERSION 1.1.1
-    DESCRIPTION "Professional color management suite for designers, developers, and digital artists"
+    VERSION 1.2.0
+    DESCRIPTION "Color picker and palette maker"
     LANGUAGES CXX
 )
 

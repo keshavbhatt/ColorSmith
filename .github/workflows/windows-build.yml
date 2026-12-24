@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+env:
+  QT_VERSION: "6.11.2"
+
 jobs:
   build:
     runs-on: windows-latest
@@ -15,14 +18,16 @@ jobs:
       with:
         submodules: recursive
 
+    # aqtinstall (behind install-qt-action) cannot read Qt 6.11's per-compiler Windows
+    # repository yet; scripts/ci/fetch-qt.py reads it and checks every archive's SHA-1.
     - name: Install Qt
-      uses: jurplel/install-qt-action@v3
-      with:
-        version: '6.8'
-        host: 'windows'
-        target: 'desktop'
-        arch: 'win64_msvc2022_64'
-        cache: true
+      shell: pwsh
+      run: |
+        $prefix = python scripts/ci/fetch-qt.py --host windows_x86 --version $env:QT_VERSION `
+          --compiler msvc2022_64 --modules qtbase qtsvg qttools --dest C:/Qt
+        "Qt6_DIR=$prefix/lib/cmake/Qt6" | Out-File -FilePath $env:GITHUB_ENV -Append
+        "CMAKE_PREFIX_PATH=$prefix" | Out-File -FilePath $env:GITHUB_ENV -Append
+        "$prefix/bin" | Out-File -FilePath $env:GITHUB_PATH -Append
 
     - name: Setup MSVC
       uses: ilammy/msvc-dev-cmd@v1
@@ -34,7 +39,7 @@ jobs:
       run: |
         mkdir build
         cd build
-        cmake .. -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=%Qt6_DIR%
+        cmake .. -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
         nmake
 
     - name: Prepare Release Directory

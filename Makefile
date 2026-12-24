@@ -1,4 +1,4 @@
-# Makefile wrapper for CMake-based ColorPicker project
+# Makefile wrapper for ColorSmith
 # This provides convenient targets for common operations
 
 .PHONY: all build clean install uninstall run test help
@@ -56,7 +56,7 @@ rpm: package
 # Format code (requires clang-format)
 format:
 	@echo "Formatting code..."
-	@find src include -name '*.cpp' -o -name '*.h' | xargs clang-format -i
+	@find src tests -name '*.cpp' -o -name '*.h' | xargs clang-format -i
 
 # Show help
 help:

@@ -6,7 +6,7 @@
   ],
   "watch": [
     "src",
-    "ui",
+    "libs/ktechpit-style",
     "resources",
     "scripts/store-grabs.sh"
   ],
@@ -27,7 +27,7 @@
       "grab": "01-color-picker",
       "headline": "Pick any color, in any format",
       "line": "Sliders, a color plane and your palette in one window",
-      "caption": "The color picker for Linux: RGB sliders, a color plane, the hex color code and a palette in one window."
+      "caption": "The color picker for Linux: sliders, a color plane, the hex color code and a palette with names and codes in one window."
     },
     {
       "grab": "02-contrast-checker",
@@ -45,13 +45,13 @@
       "grab": "04-palettes",
       "headline": "A palette for every project",
       "line": "Your own colors, or the main colors of a picture",
-      "caption": "A color palette for a website, with the current color as an HSL code."
+      "caption": "A color palette for a website as a grid, with the current color as an HSL code."
     },
     {
       "grab": "05-radial-gradient",
       "headline": "Linear or radial, with any number of colors",
       "line": "See it live, or full screen",
-      "caption": "A radial gradient with four color stops in the Gradient Maker."
+      "caption": "A radial gradient with four color stops in the Gradient maker."
     }
   ],
   "banner": {

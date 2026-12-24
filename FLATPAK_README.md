@@ -24,11 +24,9 @@ The manifest uses:
 
 ### Permissions (finish-args)
 
-The app requires these permissions:
-- **X11/Wayland**: For GUI display
-- **Session Bus**: For DBus communication
-- **Portal Access**: For screen color picking via xdg-desktop-portal
-- **Documents Access**: For saving/loading color palettes
+Only what a window needs: X11 or Wayland, and the graphics card. Files are opened and saved, and
+colors picked from the screen, through the desktop portals. There is no network access, so the list
+under More apps is the one that came with the version.
 
 ## Troubleshooting
 
@@ -41,7 +39,6 @@ The app requires these permissions:
 - Test with `flatpak run --verbose com.ktechpit.colorsmith`
 
 ### Color picker doesn't work
-- Ensure portal permissions are granted
 - Check if xdg-desktop-portal is running on your system
 
 ## Resources

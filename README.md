@@ -14,7 +14,7 @@ contrast of text. It is built with Qt 6.
 <!-- screenshots:lead:begin -->
 ![Pick any color, in any format](dist/screenshots/store/01-color-picker.png)
 
-<p align="center">The color picker for Linux: RGB sliders, a color plane, the hex color code and a palette in one window.</p>
+<p align="center">The color picker for Linux: sliders, a color plane, the hex color code and a palette with names and codes in one window.</p>
 <!-- screenshots:lead:end -->
 
 ## Install
@@ -30,15 +30,17 @@ has an installer and a portable zip.
 
 ## Features
 
-- **Color picker**: a color plane, a brightness slider, RGB and alpha sliders, and picking from the
-  screen on Linux desktops that offer it, such as GNOME and KDE Plasma.
+- **Color picker**: a color plane, a brightness slider, red, green, blue and opacity sliders, and
+  picking from the screen on Linux desktops that offer it, such as GNOME and KDE Plasma.
 - **Color codes**: HEX, RGB, RGBA, HSL, HSLA, HSV and CMYK. Paste a code in any of them and it is
   recognised.
-- **Palettes**: as many as you like, from an image too, with import and export as text files. The
-  last 24 picked colors and the standard HTML colors are there from the start.
-- **Gradient Maker**: linear and radial gradients with any number of stops, copied as CSS or SVG or
+- **Palettes**: as many as you like, as a list or a grid, with names, search and order. Make one from
+  an image or a text file, copy it as codes or CSS variables. The last 24 picked colors and the
+  standard HTML colors are there from the start.
+- **Gradient maker**: linear and radial gradients with any number of stops, copied as CSS or SVG or
   saved as an SVG or PNG file.
-- **Contrast Checker**: the WCAG contrast ratio with AA and AAA results for normal and large text.
+- **Contrast checker**: the WCAG contrast ratio with AA and AAA results for normal and large text.
+- **Light and dark**, and a size of text and controls of its own.
 
 ## Screenshots
 
@@ -46,75 +48,43 @@ has an installer and a portable zip.
 | | |
 |---|---|
 | ![Is that text easy to read?](dist/screenshots/store/02-contrast-checker.png)<br>The contrast checker: the WCAG contrast ratio of a text and a background color, with AA and AAA results. | ![Gradients, ready for your website](dist/screenshots/store/03-gradient-maker.png)<br>The CSS gradient generator: color stops, angle and a live preview, to copy as CSS or SVG or save as an image. |
-| ![A palette for every project](dist/screenshots/store/04-palettes.png)<br>A color palette for a website, with the current color as an HSL code. | ![Linear or radial, with any number of colors](dist/screenshots/store/05-radial-gradient.png)<br>A radial gradient with four color stops in the Gradient Maker. |
+| ![A palette for every project](dist/screenshots/store/04-palettes.png)<br>A color palette for a website as a grid, with the current color as an HSL code. | ![Linear or radial, with any number of colors](dist/screenshots/store/05-radial-gradient.png)<br>A radial gradient with four color stops in the Gradient maker. |
 <!-- screenshots:end -->
 
 ## Keyboard shortcuts
 
-#### General Actions
-- `Ctrl+C`: Copy current color to clipboard
-- `Ctrl+P`: Pick color from screen
-- `Ctrl+R`: Random color
-- `Ctrl+G`: Open the Gradient Maker
-- `Ctrl+Shift+C`: Open Color Contrast Checker
-- `Ctrl+K`: Show Keyboard Shortcuts dialog
+Ctrl+K lists them all. The main ones:
 
-#### RGB(A) Spinbox Inputs
-When the cursor is inside any R / G / B / A field:
+| Shortcut | What it does |
+|----------|--------------|
+| `Ctrl+P` | Pick a color from the screen |
+| `Ctrl+C` | Copy the color code, or the CSS in the Gradient maker |
+| `Ctrl+R` | Random color, or a random gradient |
+| `Ctrl+G` / `Ctrl+Shift+C` | Gradient maker / Contrast checker |
+| `Esc` or `Alt+Left` | Back to the color |
+| `Ctrl+F` | Find a color in the palette |
+| `F2` / `Alt+Up`, `Alt+Down` / `Delete` | Name, move or remove the chosen color |
+| `Ctrl+M` | More room for the palette |
 
-| Shortcut | Behavior |
-|----------|----------|
-| `↑` / `↓` | ±1 |
-| `Shift` + `↑` / `↓` | ±10 |
-| `Alt` + `↑` / `↓` | ±5 |
-| `PageUp` / `PageDown` | ±25 |
-| `Home` / `End` | Min (0) / Max (255) |
+In a number field, the up and down keys change it by 1, with `Alt` by 5, with `Shift` by 10, and
+`PageUp` and `PageDown` by 25.
 
-## Building from Source
+## Build it yourself
 
-### Prerequisites
-
-- CMake 3.16 or later
-- Qt 6.x (Core, Gui, Widgets, DBus)
-- C++17 compatible compiler (GCC, Clang)
-
-### Build Instructions
+You need CMake 3.21 or later, a C++20 compiler and Qt 6.11 or later with its SVG module and private
+headers. [docs/INSTALL.md](docs/INSTALL.md) has the packages.
 
 ```bash
-# Clone the repository
 git clone https://github.com/keshavbhatt/ColorSmith.git
 cd ColorSmith
-
-# Create build directory
-mkdir build && cd build
-
-# Configure with CMake
-cmake ..
-
-# Build
-make
-
-# Install (optional)
-sudo make install
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+sudo cmake --install build
 ```
 
-### Build Options
-
-```bash
-# Build with custom install prefix
-cmake -DCMAKE_INSTALL_PREFIX=/usr ..
-
-# Build in Debug mode
-cmake -DCMAKE_BUILD_TYPE=Debug ..
-
-# Build with tests
-cmake -DBUILD_TESTING=ON ..
-```
-
-### Tests
-
-`scripts/dev-build.sh --tests` builds against the Qt of the KDE snaps, as the released snap is, and
-runs the tests. With the Qt of your distribution: `cmake -DBUILD_TESTING=ON ..`, `make` and `ctest`.
+On a system with an older Qt, `scripts/dev-build.sh --tests` builds with the Qt of the KDE snaps, the
+one the released snap runs with, and runs the tests. [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md)
+says what is where.
 
 ## Help
 
