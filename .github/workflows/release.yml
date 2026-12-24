@@ -1,4 +1,4 @@
-name: Build and Release Windows Executable
+name: release
 
 on:
   push:
@@ -12,8 +12,17 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
+
+      - name: Check that the tag matches the CMake version
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          project=$(awk '/^project\(colorsmith/ {on = 1} on && $1 == "VERSION" {print $2; exit}' CMakeLists.txt)
+          if [ "${TAG#v}" != "$project" ]; then
+            echo "tag $TAG does not match project(VERSION) $project" >&2
+            exit 1
+          fi
 
       - name: Install Qt
         uses: jurplel/install-qt-action@v3
@@ -190,47 +199,8 @@ jobs:
           SHA256: $($portable.Hash)
           "@ | Out-File -FilePath "checksums.txt" -Encoding UTF8
 
-      - name: Create Release
-        uses: softprops/action-gh-release@v1
-        with:
-          files: |
-            ColorSmith-Setup-${{ github.ref_name }}-Win64.exe
-            ColorSmith-Portable-${{ github.ref_name }}-Win64.zip
-            checksums.txt
-          draft: false
-          prerelease: false
-          generate_release_notes: true
-          body: |
-            ## ColorSmith ${{ github.ref_name }}
-            
-            A modern, elegant color picker application built with Qt for Windows.
-            
-            ### Downloads
-            - **Installer**: `ColorSmith-Setup-${{ github.ref_name }}-Win64.exe` - Recommended for most users
-            - **Portable**: `ColorSmith-Portable-${{ github.ref_name }}-Win64.zip` - No installation required, extract and run
-            
-            ### System Requirements
-            - Windows 10/11 (64-bit)
-            - 2 GB RAM minimum
-            - 100 MB free disk space
-            
-            ### Installation
-            **Installer**: Run the .exe file and follow the installation wizard.
-            
-            **Portable**: Extract the .zip file to any folder and run ColorSmith.exe.
-            
-            ### Checksums
-            Please verify the integrity of your download using the checksums provided in `checksums.txt`.
-            
-            ---
-            
-            For issues or feature requests, please visit the [Issues](https://github.com/${{ github.repository }}/issues) page.
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: windows-build
           path: |
@@ -239,3 +209,35 @@ jobs:
             checksums.txt
           retention-days: 1
 
+  release:
+    needs: build-windows
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-build
+          path: files
+
+      - name: Write the notes
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          heading=$(grep -m1 "^## \[$version\]" CHANGELOG.md || true)
+          if ! grep -qE ' - [0-9]{4}-[0-9]{2}-[0-9]{2}$' <<<"$heading"; then
+            echo "CHANGELOG.md has no dated section for $version: '$heading'" >&2
+            exit 1
+          fi
+          awk -v h="$heading" '$0 == h {on = 1; next} on && /^## \[/ {exit} on' CHANGELOG.md > notes.md
+          VERSION="$version" envsubst '$VERSION' < packaging/release-install.md >> notes.md
+          cat notes.md
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" files/* --title "ColorSmith ${TAG#v}" --notes-file notes.md --verify-tag --latest

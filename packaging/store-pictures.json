@@ -1,0 +1,159 @@
+{
+  "grab": [
+    [
+      "{repo}/scripts/store-grabs.sh"
+    ]
+  ],
+  "watch": [
+    "src",
+    "ui",
+    "resources",
+    "scripts/store-grabs.sh"
+  ],
+  "grabs": "dist/screenshots/store",
+  "colours": {
+    "stage": "#14151f",
+    "glow": "#6a7cff",
+    "glow_alpha": 50,
+    "text": "#f2f2f8",
+    "accent": "#9aa6ff"
+  },
+  "fonts": {
+    "bold": "Noto Sans:bold",
+    "regular": "Noto Sans"
+  },
+  "shots": [
+    {
+      "grab": "01-color-picker",
+      "headline": "Pick any color, in any format",
+      "line": "Sliders, a color plane and your palette in one window",
+      "caption": "The color picker for Linux: RGB sliders, a color plane, the hex color code and a palette in one window."
+    },
+    {
+      "grab": "02-contrast-checker",
+      "headline": "Is that text easy to read?",
+      "line": "The WCAG contrast ratio, with AA and AAA results",
+      "caption": "The contrast checker: the WCAG contrast ratio of a text and a background color, with AA and AAA results."
+    },
+    {
+      "grab": "03-gradient-maker",
+      "headline": "Gradients, ready for your website",
+      "line": "Copy the CSS or SVG, or save an image",
+      "caption": "The CSS gradient generator: color stops, angle and a live preview, to copy as CSS or SVG or save as an image."
+    },
+    {
+      "grab": "04-palettes",
+      "headline": "A palette for every project",
+      "line": "Your own colors, or the main colors of a picture",
+      "caption": "A color palette for a website, with the current color as an HSL code."
+    },
+    {
+      "grab": "05-radial-gradient",
+      "headline": "Linear or radial, with any number of colors",
+      "line": "See it live, or full screen",
+      "caption": "A radial gradient with four color stops in the Gradient Maker."
+    }
+  ],
+  "banner": {
+    "pictures": [
+      {
+        "path": "dist/screenshots/store/04-palettes.png"
+      },
+      {
+        "path": "dist/screenshots/store/01-color-picker.png"
+      }
+    ],
+    "icon": "resources/icons/colorsmith.svg",
+    "title": "ColorSmith",
+    "line": "Color picker and palette maker",
+    "tags": "Palettes  ·  Gradients  ·  Contrast",
+    "fonts": {
+      "title": "Noto Sans:bold",
+      "line": "Noto Sans:medium",
+      "tags": "Noto Sans"
+    },
+    "colours": {
+      "stage": "#14151f",
+      "title": "#f2f2f8",
+      "line": "#f2f2f8",
+      "tags": "#9aa6ff"
+    },
+    "banner": {
+      "icon": [
+        120,
+        196,
+        140
+      ],
+      "title": [
+        290,
+        196,
+        112
+      ],
+      "line": [
+        124,
+        372,
+        58
+      ],
+      "tags": [
+        124,
+        462,
+        42
+      ],
+      "pictures": {
+        "height": 560,
+        "at": [
+          1180,
+          70
+        ],
+        "step": [
+          200,
+          110
+        ],
+        "radius": 16,
+        "border": "#3a3c42",
+        "shadow": true
+      }
+    },
+    "social": {
+      "icon": [
+        142,
+        56,
+        92
+      ],
+      "title": [
+        254,
+        56,
+        80
+      ],
+      "line": [
+        144,
+        168,
+        40
+      ],
+      "tags": [
+        144,
+        226,
+        30
+      ],
+      "pictures": {
+        "height": 520,
+        "at": [
+          "centre",
+          290
+        ],
+        "step": [
+          0,
+          0
+        ],
+        "radius": 12,
+        "border": "#3a3c42",
+        "shadow": true
+      }
+    }
+  },
+  "readme": {
+    "path": "README.md",
+    "images": "dist/screenshots/store"
+  },
+  "listing": "packaging/windows/store-listing.md"
+}

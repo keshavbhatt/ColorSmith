@@ -1,0 +1,26 @@
+{
+  "product_name": "ColorSmith",
+  "replace": {
+    "the Linux desktop": "Windows",
+    "Pick a color from the screen, read": "Choose a color, read",
+    "Keyboard shortcuts for picking, copying": "Keyboard shortcuts for copying",
+    "Color picker and eyedropper": "Color picker"
+  },
+  "drop": [
+    "Screen color picker"
+  ],
+  "category": "Developer tools",
+  "notes": [
+    "ColorSmith is not in the Microsoft Store yet; the Windows build is the installer and zip of the GitHub release.",
+    "Picking a color from the screen does not work on Windows, so the text leaves it out."
+  ],
+  "keywords": [
+    "color picker",
+    "color palette",
+    "hex color",
+    "gradient generator",
+    "contrast checker",
+    "color converter",
+    "css gradient"
+  ]
+}

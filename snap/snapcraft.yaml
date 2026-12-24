@@ -1,21 +1,57 @@
 name: colorsmith
-version: '1.1.0'
-summary: Professional color management suite for designers and developers
+version: '1.1.1'
+title: "ColorSmith: Color Picker & Palette"
+summary: Pick colors, make palettes and CSS gradients
 description: |
-  ColorSmith is a professional color management suite designed for designers, developers, 
-  and digital artists. It delivers precision tools for color selection, WCAG-compliant 
-  accessibility testing, gradient creation, and comprehensive palette management.
+  ColorSmith is a **color picker** and **color palette** manager for the Linux desktop. Pick a color from the screen, read its **hex color code** or RGB, HSL, HSV and CMYK values, build a palette, generate a CSS gradient and check the contrast of text, all in one small app for designers, web developers and digital artists.
 
-  Key Features:
-  • WCAG AA/AAA compliant contrast checker for accessible design
-  • Screen color picker with system-wide capture
-  • Interactive HSV color plane with visual HSL gradient sliders
-  • Support for HEX, RGB, RGBA, HSL, HSLA, HSV, and CMYK formats
-  • Smart paste detection that auto-converts color codes
-  • Gradient generator with CSS, SVG, and PNG export
-  • Palette management with image extraction and JSON import/export
-  • Comprehensive keyboard shortcuts and customizable layout
-  • Professional workflow tools with persistent settings
+  **Color picker and eyedropper**
+
+  * **Screen color picker**: take the color of any pixel on the screen, on desktops that offer it, such as GNOME and KDE Plasma.
+  * **Color plane**: a large hue and saturation plane with a brightness slider beside it.
+  * **RGB sliders** with number fields for red, green, blue and alpha, for transparent colors too.
+  * **Fine steps from the keyboard**: change a value by 1, 5, 10 or 25.
+  * **Before and after**: compare the color you started from with the one you have now.
+  * **Random color** generator, for when you need an idea.
+
+  **Color converter for hex, RGB, HSL, HSV and CMYK**
+
+  * **HEX, RGB, RGBA, HSL, HSLA, HSV and CMYK**: see the same color in each format and copy it with one click.
+  * **Paste any color code**: the format is recognised by itself, so hex to RGB or RGB to CMYK takes one paste.
+
+  **Color palette generator**
+
+  * **Palette from an image**: extract the main colors of a photo or a design, as many as you ask for.
+  * **Your own color schemes**: create, rename and switch between as many palettes as you like.
+  * **Recently picked colors**: the last 24 are kept for you.
+  * **HTML color names**: the standard web colors, ready as a palette.
+  * **Import and export** palettes as plain text files.
+
+  **CSS gradient generator**
+
+  * **Linear and radial gradients** with as many color stops as you need, at any angle.
+  * **Copy the CSS code**, with the prefixes older browsers want.
+  * **SVG and PNG export**, the image in the size you choose.
+  * **Live preview**, also full screen, and random gradients to start from.
+
+  **Contrast checker for accessibility**
+
+  * **WCAG contrast ratio** of a text color on a background color, as you change them.
+  * **AA and AAA** results for normal and large text, with a preview of both.
+  * **Hue, saturation and lightness sliders** to nudge a color until it passes.
+
+  **Made for daily design work**
+
+  * **Keyboard shortcuts** for picking, copying and opening every tool; Ctrl+K lists them.
+  * **Picks up where you left**: the last color, palette, format and window size are remembered.
+  * **Light and dark**, following your desktop.
+
+license: GPL-3.0-or-later
+website: https://ktechpit.com/USS/public/product.php?slug=colorsmith
+source-code: https://github.com/keshavbhatt/ColorSmith
+issues: https://github.com/keshavbhatt/ColorSmith/issues
+contact: https://ktechpit.com/USS/public/contact.php
+donation: https://www.paypal.com/paypalme/keshavnrj/11
 
 grade: stable
 confinement: strict
@@ -26,7 +62,6 @@ icon: snap/gui/icon.png
 
 platforms:
   amd64:
-  arm64:
 
 apps:
   colorsmith:

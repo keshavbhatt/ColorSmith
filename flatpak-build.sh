@@ -6,7 +6,7 @@
 set -e
 
 APP_ID="com.ktechpit.colorsmith"
-MANIFEST="com.ktechpit.colorsmith.yml"
+MANIFEST="packaging/flatpak/com.ktechpit.colorsmith.yml"
 BUILD_DIR="flatpak-build"
 
 # Colors for output
@@ -43,11 +43,11 @@ fi
 
 # Check if runtime is installed
 print_info "Checking if KDE runtime is installed..."
-if ! flatpak list | grep -q "org.kde.Platform.*6.10"; then
-    print_warning "KDE Platform 6.10 not found. Installing..."
-    flatpak install flathub org.kde.Platform//6.10 org.kde.Sdk//6.10 -y
+if ! flatpak list | grep -q "org.kde.Platform.*6.11"; then
+    print_warning "KDE Platform 6.11 not found. Installing..."
+    flatpak install flathub org.kde.Platform//6.11 org.kde.Sdk//6.11 -y
 else
-    print_info "KDE Platform 6.10 is installed"
+    print_info "KDE Platform 6.11 is installed"
 fi
 
 # Parse command line arguments
