@@ -475,7 +475,7 @@ void PaletteCard::addToAnother(int place)
     });
     if (!any) {
         askName(window(),
-                {.title = tr("New palette"), .example = tr("Shop window"), .action = tr("Create palette"), .missing = tr("Type a name to create the palette.")},
+                {.title = tr("New palette"), .example = tr("Shop window"), .action = tr("Create palette"), .missing = tr("Type a name.")},
                 [this, one, back = from.id](const QString& name) {
                     m_store->create(name, {one});
                     m_store->setCurrent(back);
@@ -603,7 +603,7 @@ QMenu* PaletteCard::paletteMenu()
 void PaletteCard::newPalette()
 {
     askName(window(),
-            {.title = tr("New palette"), .example = tr("Shop window"), .action = tr("Create palette"), .missing = tr("Type a name to create the palette.")},
+            {.title = tr("New palette"), .example = tr("Shop window"), .action = tr("Create palette"), .missing = tr("Type a name.")},
             [this](const QString& name) { m_store->create(name); });
 }
 

@@ -119,7 +119,7 @@ const std::map<QString, std::function<void(MainWindow*)>>& places()
          }},
         {u"name"_s,
          [](MainWindow* w) {
-             ui::askName(w, {.title = u"New palette"_s, .example = u"Shop window"_s, .action = u"Create palette"_s, .missing = u"Type a name to create the palette."_s},
+             ui::askName(w, {.title = u"New palette"_s, .example = u"Shop window"_s, .action = u"Create palette"_s, .missing = u"Type a name."_s},
                          [](const QString&) {});
          }},
         {u"image"_s, [](MainWindow* w) { w->palette()->openImage(qEnvironmentVariable("COLORSMITH_DEBUG_FILE")); }},

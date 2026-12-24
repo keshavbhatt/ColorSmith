@@ -232,7 +232,7 @@ void Mixer::readTyped(bool finished)
 void Mixer::setWrong(bool wrong)
 {
     m_wrong = wrong;
-    const QString words = wrong ? tr("This is not a color code. Try #e0407b, rgb(224, 64, 123) or hsl(338, 72%, 56%).") : QString();
+    const QString words = wrong ? tr("This is not a color code. Try #e0407b or rgb(224, 64, 123).") : QString();
     m_error->setText(words);
     m_error->setVisible(wrong);
     m_code->setAccessibleDescription(words);

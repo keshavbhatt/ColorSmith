@@ -256,7 +256,7 @@ void ContrastPage::showResult()
     m_words->setText(ratio >= 7.0   ? tr("Easy to read at any size.")
                      : ratio >= 4.5 ? tr("Fine for text of any size at level AA.")
                      : ratio >= 3.0 ? tr("Fine for large text only.")
-                                    : tr("Too close to read well. Make one color darker or lighter."));
+                                    : tr("Hard to read. Move the colors further apart."));
     m_sample->setColors(m_text.color, m_background.color);
     for (qsizetype i = 0; i < m_levels.size(); ++i) {
         const bool passes = ratio >= kLevels.at(static_cast<size_t>(i));

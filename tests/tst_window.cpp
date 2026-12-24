@@ -208,11 +208,18 @@ private Q_SLOTS:
             [&] { showSettings(window); }, [&] { showAbout(window); },    [&] { showCredits(window); }, [&] { showWhatsNew(window); },
             [&] { showReport(window); },   [&] { showShortcuts(window); }, [&] { showMoreApps(window); },
             [&] { rig.window.gradientPage()->saveImage(); },
+            [&] { QMetaObject::invokeMethod(rig.window.palette()->findChild<tk::ui::StatusLine*>(), "actionTriggered"); },
         };
         for (const auto& open : all) {
             open();
             QVERIFY(rig.sheet() != nullptr);
             const QString name = rig.sheet()->objectName();
+            const auto notes = rig.sheet()->findChildren<tk::ui::StatusLine*>();
+            for (const tk::ui::StatusLine* note : notes) {
+                if (note->isVisible()) {
+                    QVERIFY2(note->height() < 2 * QFontMetrics(note->findChild<QLabel*>()->font()).height(), "a note beside the buttons fits on one line");
+                }
+            }
             QVERIFY2(faults(window).isEmpty(), qPrintable(name + u": "_s + faults(window)));
             rig.key(Qt::Key_Escape);
             QTRY_VERIFY(rig.sheet() == nullptr);
