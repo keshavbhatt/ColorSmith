@@ -1,0 +1,197 @@
+# Builds a self-contained x86_64 AppImage that runs on any glibc distribution from 2022 on (built
+# on Ubuntu 22.04): the official Qt and OpenSSL are inside.
+#
+# A version tag attaches the AppImage and its .sha256 to that version's release, the one
+# release.yml makes from the same tag. Run by hand with a tag it builds that tag and attaches to
+# its release (to replace a released file); without one it builds this branch and keeps the
+# AppImage in the branch's CI draft release (scripts/ci/ci-draft.sh).
+name: AppImage
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release to build and attach to (e.g. v1.1.0); empty: this branch, kept as a CI draft'
+        required: false
+        default: ''
+
+permissions:
+  contents: write # the release's files, or the CI draft release
+
+env:
+  QT_VERSION: "6.11.2" # as in windows.yml
+
+jobs:
+  appimage:
+    runs-on: ubuntu-22.04 # the oldest there is, for the widest glibc reach
+    timeout-minutes: 45
+    env:
+      APPIMAGE_EXTRACT_AND_RUN: 1 # the runners have no FUSE
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0
+
+      - name: Version
+        id: ver
+        env:
+          TAG: ${{ inputs.tag || (startsWith(github.ref, 'refs/tags/') && github.ref_name || '') }}
+        run: |
+          project=$(awk '/^project\(colorsmith/ {on = 1} on && $1 == "VERSION" {print $2; exit}' CMakeLists.txt)
+          test -n "$project" || { echo "::error::no project(VERSION) in CMakeLists.txt"; exit 1; }
+          if [ -n "$TAG" ] && [ "${TAG#v}" != "$project" ]; then
+            echo "::error::tag $TAG does not match project(VERSION) $project"
+            exit 1
+          fi
+          if [ -n "$TAG" ]; then name=$project; else name=$project-$(git rev-parse --short HEAD); fi
+          { echo "tag=$TAG"; echo "file=colorsmith-$name-x86_64.AppImage"; } >> "$GITHUB_OUTPUT"
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          cache: true
+
+      - name: Build tools and libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ninja-build g++-12 \
+            libfuse2 libssl3 libopengl0 libgl1-mesa-dev libdbus-1-dev libx11-dev libxcb1-dev \
+            libwayland-dev wayland-protocols libxkbcommon-dev libxkbcommon-x11-0 libxcb-cursor0 \
+            libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 \
+            libxcb-xinerama0 libxcb-xkb1 libfontconfig-dev libfreetype-dev
+
+      - name: Build the app and install it into the AppDir
+        env:
+          CC: gcc-12
+          CXX: g++-12
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
+            -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR" -DBUILD_TESTING=OFF
+          cmake --build build --parallel
+          DESTDIR="$PWD/AppDir" cmake --install build
+
+      - name: What the bundle tool does not see
+        run: |
+          mkdir -p AppDir/usr/lib
+          # linuxdeploy takes libOpenGL for a library every desktop has, but Ubuntu installs it
+          # only with the apps that ask for it, and the program links it. It is a thin front to
+          # the driver library that the desktop does have.
+          cp -vL /usr/lib/x86_64-linux-gnu/libOpenGL.so.0 AppDir/usr/lib/
+
+      - name: Fetch linuxdeploy
+        run: |
+          base=https://github.com/linuxdeploy
+          wget -q --tries=5 --retry-connrefused \
+            "$base/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage" \
+            "$base/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage"
+          chmod +x linuxdeploy*.AppImage
+
+      - name: Build the AppImage
+        env:
+          OUTPUT: ${{ steps.ver.outputs.file }}
+        run: |
+          export QMAKE="$QT_ROOT_DIR/bin/qmake"
+          # xcb is deployed by default; the Wayland platform plugin only when asked.
+          export EXTRA_PLATFORM_PLUGINS="libqwayland.so;libqoffscreen.so"
+          export EXTRA_QT_MODULES="svg;waylandclient"
+          export LD_LIBRARY_PATH="$PWD/AppDir/usr/lib:$QT_ROOT_DIR/lib"
+          retry() {
+            for attempt in 1 2 3; do
+              "$@" && return
+              echo "linuxdeploy attempt $attempt failed; retrying in 15s"
+              sleep 15
+            done
+            echo "::error::linuxdeploy failed"
+            exit 1
+          }
+          # Qt loads OpenSSL while it runs, so nothing links it: without it there is no https, and
+          # the More apps list stays the built-in one.
+          system=/usr/lib/x86_64-linux-gnu
+          retry ./linuxdeploy-x86_64.AppImage --appdir AppDir \
+            --desktop-file AppDir/usr/share/applications/com.ktechpit.colorsmith.desktop \
+            --icon-file AppDir/usr/share/icons/hicolor/256x256/apps/com.ktechpit.colorsmith.png \
+            --library "$system/libssl.so.3" --library "$system/libcrypto.so.3" --plugin qt
+          # The Qt plugin leaves out Wayland's graphics integration and window decorations.
+          more=()
+          for dir in wayland-graphics-integration-client wayland-decoration-client wayland-shell-integration; do
+            test -d "$QT_ROOT_DIR/plugins/$dir" || { echo "::error::Qt has no plugins/$dir"; exit 1; }
+            mkdir -p "AppDir/usr/plugins/$dir"
+            cp -v "$QT_ROOT_DIR/plugins/$dir"/*.so "AppDir/usr/plugins/$dir/"
+            more+=(--deploy-deps-only "AppDir/usr/plugins/$dir")
+          done
+          # linuxdeploy puts the SVG at the top; appimagetool makes the file managers' icon
+          # (.DirIcon) only from a PNG there.
+          cp AppDir/usr/share/icons/hicolor/256x256/apps/com.ktechpit.colorsmith.png AppDir/
+          cp AppDir/com.ktechpit.colorsmith.png AppDir/.DirIcon
+          retry ./linuxdeploy-x86_64.AppImage --appdir AppDir "${more[@]}" --output appimage
+
+      - name: Check it
+        env:
+          FILE: ${{ steps.ver.outputs.file }}
+        run: |
+          unset LD_LIBRARY_PATH QT_PLUGIN_PATH QML2_IMPORT_PATH # only what is in the bundle counts
+          need() { [ -n "$(find AppDir -path "*/$1" -print -quit)" ] || { echo "::error::$1 is missing"; exit 1; }; }
+          for part in libqxcb.so libqwayland.so libxdg-shell.so libqsvg.so libqopensslbackend.so \
+            libssl.so.3 libcrypto.so.3 libOpenGL.so.0 libQt6DBus.so.6; do
+            need "$part"
+          done
+          [ -s AppDir/.DirIcon ] || { echo "::error::no .DirIcon: the AppImage would show no icon"; exit 1; }
+          need 'wayland-graphics-integration-client/*egl*.so'
+          find AppDir/usr/plugins AppDir/usr/lib AppDir/usr/bin -type f | while read -r file; do
+            if ldd "$file" 2>/dev/null | grep "not found"; then
+              echo "::error::$file does not find all its libraries"
+              exit 1
+            fi
+          done
+          # What it does not bring must be on every desktop; this machine has more than that.
+          # libcom_err, libgmp and libgpg-error are on the AppImage excludelist, so linuxdeploy
+          # leaves them out: every system has them.
+          everywhere='ld-linux-x86-64 libEGL libGL libGLdispatch libGLX libX11-xcb libX11 libasound libc libcom_err libdl libdrm
+            libexpat libfontconfig libfreetype libgbm libgcc_s libgmp libgpg-error libm libpthread libresolv librt
+            libstdc++ libwayland-client libwayland-cursor libwayland-egl libxcb-dri3 libxcb libz'
+          find AppDir/usr -type f \( -name '*.so*' -o -perm -u+x \) -exec readelf -d {} + 2>/dev/null |
+            sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p' | sort -u > needed.txt
+          missing=0
+          while read -r lib; do
+            [ -z "$(find AppDir/usr -name "$lib" -print -quit)" ] || continue
+            if ! grep -qwF -- "${lib%%.so*}" <<< "$everywhere"; then
+              echo "::error::$lib is neither in the bundle nor on every system"
+              missing=1
+            fi
+          done < needed.txt
+          [ "$missing" = 0 ] || exit 1
+          export QT_QPA_PLATFORM=offscreen
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/c" XDG_DATA_HOME="$RUNNER_TEMP/d" XDG_CACHE_HOME="$RUNNER_TEMP/k"
+          "./$FILE" --version
+          # The window comes up and stays until it is stopped.
+          code=0; timeout 15 "./$FILE" || code=$?
+          [ "$code" = 124 ] || { echo "::error::the app ended by itself with $code"; exit 1; }
+          sha256sum "$FILE" | tee "$FILE.sha256"
+
+      - name: Attach it to the release
+        if: steps.ver.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.ver.outputs.tag }}
+          FILE: ${{ steps.ver.outputs.file }}
+        run: |
+          # release.yml makes the release with its notes, from the same tag; this build takes
+          # longer, but it waits for it rather than make it.
+          for _ in $(seq 30); do
+            gh release view "$TAG" >/dev/null 2>&1 && break
+            sleep 20
+          done
+          gh release upload "$TAG" "$FILE" "$FILE.sha256" --clobber
+
+      # Seen only by people with write access. Allowed to fail: keeping a copy is not the build's job.
+      - name: Keep it in the CI draft release
+        if: ${{ !cancelled() && steps.ver.outputs.tag == '' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: ${{ steps.ver.outputs.file }}
+        run: scripts/ci/ci-draft.sh appimage "$FILE" "$FILE.sha256"

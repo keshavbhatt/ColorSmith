@@ -17,6 +17,19 @@ flatpak install flathub com.ktechpit.colorsmith   # install
 flatpak update com.ktechpit.colorsmith            # update
 ```
 
+### Linux: AppImage
+
+Download `colorsmith-${VERSION}-x86_64.AppImage` below, then:
+
+```sh
+chmod +x colorsmith-${VERSION}-x86_64.AppImage
+./colorsmith-${VERSION}-x86_64.AppImage
+```
+
+It needs nothing installed and runs on x86_64 distributions from 2022 on. To update, download
+the file of the new release and delete the old one; your settings and palettes stay.
+`sha256sum -c colorsmith-${VERSION}-x86_64.AppImage.sha256` checks the download.
+
 ### Arch Linux: AUR
 
 ```sh

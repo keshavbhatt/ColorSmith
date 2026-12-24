@@ -11,6 +11,7 @@
 #include <tk/ui/ui.h>
 
 #include <QApplication>
+#include <QCommandLineParser>
 #include <QFileInfo>
 #include <QStandardPaths>
 
@@ -28,7 +29,14 @@ ktechpit::Package packageOfThisCopy()
     if (qEnvironmentVariableIsSet("FLATPAK_ID")) {
         return ktechpit::Package::Flatpak;
     }
+    if (qEnvironmentVariableIsSet("APPIMAGE")) {
+        return ktechpit::Package::AppImage;
+    }
+#ifdef Q_OS_WIN
+    return ktechpit::Package::Windows;
+#else
     return ktechpit::Package::Native;
+#endif
 }
 
 } // namespace
@@ -41,6 +49,12 @@ int main(int argc, char* argv[])
     QApplication::setApplicationName(u"ColorSmith"_s);
     QApplication::setApplicationVersion(QStringLiteral(COLORSMITH_VERSION));
     QGuiApplication::setDesktopFileName(u"com.ktechpit.colorsmith"_s);
+
+    QCommandLineParser arguments;
+    arguments.setApplicationDescription(QCoreApplication::translate("main", "Color picker and palette maker"));
+    arguments.addHelpOption();
+    arguments.addVersionOption();
+    arguments.process(app);
 
     colorsmith::core::Settings settings;
     tk::ui::Config look;

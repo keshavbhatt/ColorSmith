@@ -71,3 +71,7 @@ core.*
 *.orig
 
 compile_commands.json
+
+# Packages built here
+/dist/appimage/
+/dist-windows/

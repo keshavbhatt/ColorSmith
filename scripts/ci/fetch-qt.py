@@ -5,7 +5,7 @@ Qt 6.11 moved the Windows packages into one repository folder per compiler
 (qt6_6113/qt6_6113_msvc2022_64/), which aqtinstall 3.3.0 cannot read yet; this reads that layout.
 
   fetch-qt.py --host windows_x86 --version 6.11.3 --compiler msvc2022_64 \
-      --modules qtbase qtsvg qtimageformats --dest C:/Qt
+      --modules qtbase qtsvg qtimageformats qttools --dest C:/Qt
 
 Extracts with 7-Zip (`7z`) or `bsdtar` into DEST; prints the Qt prefix (DEST/<version>/<compiler>).
 """

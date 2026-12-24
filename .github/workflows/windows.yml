@@ -1,0 +1,67 @@
+# Builds and tests ColorSmith on Windows (MSVC, the official Qt) and packs it as an MSIX for the
+# Microsoft Store. The package of a tagged commit is the one uploaded in Partner Center, by hand
+# (the draft release ci-windows-<tag>). The installer and the zip of a release are release.yml's.
+name: Windows
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths-ignore: ['README.md', 'docs/**', 'packaging/flatpak/**', 'snap/**', 'dist/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write # the CI draft release
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  msix:
+    name: Windows (MSVC, MSIX for the Microsoft Store)
+    runs-on: windows-2022
+    timeout-minutes: 45
+    env:
+      QT_VERSION: "6.11.2"
+    steps:
+      - uses: actions/checkout@v5
+
+      # aqtinstall (behind install-qt-action) cannot read Qt 6.11's per-compiler Windows
+      # repository yet; scripts/ci/fetch-qt.py reads it and checks every archive's SHA-1.
+      - name: Qt
+        shell: pwsh
+        run: |
+          $prefix = python scripts/ci/fetch-qt.py --host windows_x86 --version $env:QT_VERSION `
+            --compiler msvc2022_64 --modules qtbase qtsvg qttools --dest C:/Qt
+          "CMAKE_PREFIX_PATH=$prefix" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "$prefix/bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Test
+        env:
+          QT_QPA_PLATFORM: offscreen
+          # The offscreen platform reads fonts from a folder; the system's fonts give the text
+          # the sizes it has on Windows.
+          QT_QPA_FONTDIR: C:/Windows/Fonts
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Package (MSIX)
+        shell: pwsh
+        run: packaging/windows/package-windows.ps1 -Build build -Out dist-windows
+
+      # The packages go to this branch's draft release (scripts/ci/ci-draft.sh), which only people
+      # with write access see. Allowed to fail: keeping a copy must not turn the run red.
+      - name: Keep the packages in the CI draft release
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/ci/ci-draft.sh windows dist-windows
