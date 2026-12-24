@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 
 project(colorsmith
-    VERSION 1.1.0
+    VERSION 1.1.1
     DESCRIPTION "Professional color management suite for designers, developers, and digital artists"
     LANGUAGES CXX
 )
@@ -106,6 +106,17 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
     VERSION ${PROJECT_VERSION}
 )
 
+option(COLORSMITH_DEBUG_HOOKS "Open and grab windows from the environment (development)" OFF)
+if(COLORSMITH_DEBUG_HOOKS)
+    target_sources(${PROJECT_NAME} PRIVATE src/DebugHooks.cpp include/DebugHooks.h)
+    target_compile_definitions(${PROJECT_NAME} PRIVATE COLORSMITH_DEBUG_HOOKS)
+endif()
+
+if(BUILD_TESTING)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
+
 # Installation
 include(GNUInstallDirs)
 
@@ -115,12 +126,12 @@ install(TARGETS ${PROJECT_NAME}
 )
 
 # Install desktop file
-install(FILES resources/com.ktechpit.colorsmith.desktop
+install(FILES dist/linux/com.ktechpit.colorsmith.desktop
     DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/applications
 )
 
 # Install AppStream metadata
-install(FILES resources/com.ktechpit.colorsmith.appdata.xml
+install(FILES dist/linux/com.ktechpit.colorsmith.metainfo.xml
     DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/metainfo
 )
 
@@ -131,6 +142,10 @@ if(EXISTS ${CMAKE_SOURCE_DIR}/resources/icons/colorsmith.svg)
         RENAME com.ktechpit.colorsmith.svg
     )
 endif()
+
+install(DIRECTORY dist/linux/icons/hicolor
+    DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/icons
+)
 
 # Install translation files if any exist
 file(GLOB TRANSLATION_FILES resources/translations/*.qm)

@@ -46,7 +46,7 @@ AboutDialog::~AboutDialog() { delete ui; }
 
 void AboutDialog::on_btnDonate_clicked() {
   QDesktopServices::openUrl(
-      QUrl("https://www.paypal.com/ncp/payment/KS3TNDR4XLUE2"));
+      QUrl("https://www.paypal.com/paypalme/keshavnrj/11"));
 }
 
 void AboutDialog::on_btnMoreApps_clicked() {
