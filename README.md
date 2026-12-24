@@ -1,6 +1,6 @@
 <p align="center"><img src="dist/screenshots/banner.png" alt="ColorSmith, a color picker and palette maker"></p>
 
-# ColorSmith: color picker and palette maker for Linux
+# ColorSmith: color picker and palette maker for Linux and Windows
 
 ColorSmith picks colors, converts color codes, keeps palettes, makes CSS gradients and checks the
 contrast of text. It is built with Qt 6.
@@ -9,6 +9,7 @@ contrast of text. It is built with Qt 6.
   <a href="https://snapcraft.io/colorsmith"><img src="dist/screenshots/badges/snap-store.png" alt="Get it from the Snap Store" height="56"></a>
   <a href="https://flathub.org/apps/com.ktechpit.colorsmith"><img src="dist/screenshots/badges/flathub.png" alt="Get it on Flathub" height="56"></a>
   <a href="https://aur.archlinux.org/packages/colorsmith"><img src="dist/screenshots/badges/aur.png" alt="Get it from the AUR" height="56"></a>
+  <a href="https://apps.microsoft.com/detail/9NKDXVM2KFBN"><img src="dist/screenshots/badges/microsoft-store.png" alt="Get it from the Microsoft Store" height="56"></a>
   <a href="https://github.com/keshavbhatt/ColorSmith/releases/latest"><img src="dist/screenshots/badges/appimage.png" alt="Download the AppImage" height="56"></a>
 </p>
 
@@ -20,11 +21,14 @@ contrast of text. It is built with Qt 6.
 
 ## Install
 
-| Where | Command |
-|-------|---------|
+| Where | How |
+|-------|-----|
 | [Snap Store](https://snapcraft.io/colorsmith) | `sudo snap install colorsmith` |
 | [Flathub](https://flathub.org/apps/com.ktechpit.colorsmith) | `flatpak install flathub com.ktechpit.colorsmith` |
 | [AUR](https://aur.archlinux.org/packages/colorsmith) | `yay -S colorsmith` |
+| [Microsoft Store](https://apps.microsoft.com/detail/9NKDXVM2KFBN) | Windows 10 and 11: press Get on the store page |
+| [AppImage](https://github.com/keshavbhatt/ColorSmith/releases/latest) | One file for any recent Linux distribution, see below |
+| [Windows installer and portable zip](https://github.com/keshavbhatt/ColorSmith/releases/latest) | From the latest release |
 
 ### AppImage
 
@@ -42,8 +46,9 @@ stay. The `.sha256` file beside it checks the download.
 
 ### Windows
 
-For Windows 10 and 11, the [latest release](https://github.com/keshavbhatt/ColorSmith/releases/latest)
-has an installer and a portable zip.
+For Windows 10 and 11, get ColorSmith from the [Microsoft Store](https://apps.microsoft.com/detail/9NKDXVM2KFBN), which
+keeps it up to date. The [latest release](https://github.com/keshavbhatt/ColorSmith/releases/latest)
+also has an installer and a portable zip.
 
 ## Features
 

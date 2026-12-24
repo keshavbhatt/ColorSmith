@@ -38,7 +38,9 @@ yay -S colorsmith      # install or update
 
 ### Windows 10 and 11 (64-bit)
 
-Download `ColorSmith-Setup-v${VERSION}-Win64.exe` below and run it; run the new one over the old to
+[Get ColorSmith from the Microsoft Store](https://apps.microsoft.com/detail/9NKDXVM2KFBN), which keeps it up to date.
+
+Or download `ColorSmith-Setup-v${VERSION}-Win64.exe` below and run it; run the new one over the old to
 update. `ColorSmith-Portable-v${VERSION}-Win64.zip` needs no installation: extract it and start
 ColorSmith.exe. `checksums.txt` has the SHA256 sums of both.
 
