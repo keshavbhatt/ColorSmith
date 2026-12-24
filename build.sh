@@ -113,7 +113,7 @@ cd "$BUILD_DIR"
 echo -e "${GREEN}Configuring with CMake...${NC}"
 CMAKE_ARGS=(
     -DCMAKE_BUILD_TYPE="$BUILD_TYPE"
-    -DCMAKE_INSTALL_PREFIX="$INSTALL_PREFIX"4
+    -DCMAKE_INSTALL_PREFIX="$INSTALL_PREFIX"
 )
 
 if [ "$RUN_TESTS" = true ]; then

@@ -68,3 +68,5 @@ core.*
 # Backup files
 *.bak
 *.orig
+
+compile_commands.json

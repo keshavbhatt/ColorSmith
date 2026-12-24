@@ -1,5 +1,8 @@
 #include "../include/MainWindow.h"
 #include "../include/version.h"
+#ifdef COLORSMITH_DEBUG_HOOKS
+#include "../include/DebugHooks.h"
+#endif
 #include <QApplication>
 
 int main(int argc, char *argv[]) {
@@ -10,8 +13,15 @@ int main(int argc, char *argv[]) {
     QApplication::setOrganizationDomain(COLORSMITH_ORGANIZATION_DOMAIN);
     QApplication::setApplicationVersion(COLORSMITH_VERSION_STRING);
 
+#ifdef COLORSMITH_DEBUG_HOOKS
+    DebugHooks::prepare();
+#endif
+
     MainWindow window;
     window.show();
+#ifdef COLORSMITH_DEBUG_HOOKS
+    DebugHooks::run(&window);
+#endif
 
     return app.exec();
 }
