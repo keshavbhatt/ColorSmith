@@ -4,7 +4,7 @@ All notable changes to ColorSmith are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [1.2.0] - 2026-12-24
+## [1.2.0] - 2026-12-25
 
 A new look, light and dark, a list view for palettes, and screen picking that tells you when it
 cannot work.
