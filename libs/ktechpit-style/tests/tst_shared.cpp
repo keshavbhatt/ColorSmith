@@ -190,6 +190,19 @@ private Q_SLOTS:
 
     void cleanupTestCase() { delete m_window; }
 
+    void aLeadingWidgetOfAFixedSizeStandsInTheMiddle()
+    {
+        QLineEdit edit;
+        auto* sample = new QToolButton;
+        sample->setFixedSize(30, 18);
+        setLeadingWidget(&edit, sample);
+        edit.resize(200, 32);
+        edit.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&edit));
+        QCOMPARE(sample->size(), QSize(30, 18));
+        QCOMPARE(sample->y(), (edit.height() - 18) / 2);
+    }
+
     void aSwitchCanStandAtTheMiddleOfItsLines()
     {
         Switch toggle(u"Keep a history"_s, u"What you opened, on this computer only."_s);

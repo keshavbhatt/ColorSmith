@@ -44,7 +44,7 @@ constexpr qreal kSmallFloorPt = 9.0;
 
 struct State
 {
-    Config config{{QColor(0x1C, 0x71, 0xD8), QColor(0x62, 0xA0, 0xEA), {}}, Mood::Refined, {}, {}, {}, {}};
+    Config config{{QColor(0x1C, 0x71, 0xD8), QColor(0x62, 0xA0, 0xEA), {}}, Mood::Refined, {}, {}, {}, {}, {}};
     Tokens tokens = tokensFor(config.brand, config.mood, false);
     Theme theme = Theme::System;
     bool dark = false;
@@ -139,6 +139,9 @@ void apply()
     State& s = state();
     s.dark = s.theme == Theme::Dark || (s.theme == Theme::System && systemIsDark());
     s.tokens = tokensFor(s.config.brand, s.config.mood, s.dark);
+    if (s.config.adjustTokens) {
+        s.config.adjustTokens(s.tokens);
+    }
     for (auto& [widget, scope] : s.scopes) {
         scope.tokens = scopedTokens(scope.brand);
     }
